@@ -5,7 +5,8 @@
    Une réplique ne revient que lorsque toutes celles de sa liste ont été dites. Vous pouvez en ajouter autant que vous voulez. */
 
 const N = 'pose1_neutre', S = 'pose1_sourcil', LIT = 'pose2_lit', ATT = 'pose2_attend', IDX = 'pose3_index',
-  MEP = 'pose4_mepris', MOQ = 'pose4_moquerie', EXA = 'pose4_exasperation', SOU = 'pose5_sourire', SUR = 'pose5_surprise';
+  MEP = 'pose4_mepris', MOQ = 'pose4_moquerie', EXA = 'pose4_exasperation', SOU = 'pose5_sourire', SUR = 'pose5_surprise',
+  APP = 'pose6_applaudit'; // il applaudit par magie
 
 const DIT = {
   /* Avant la toute première leçon : il demande le nom, puis réagit */
@@ -88,6 +89,23 @@ const DIT = {
     ['Cerithvoy es talkil.', 'Faites une phrase.', N],
     ['Esar, vedui, sornar.', 'D’abord, ensuite, enfin.', IDX],
     ['Talkavoy ahelosis.', 'Parlez lentement.', N] ],
+
+  ecrire: [
+    ['Tengwaïvoy.', 'Écrivez.', N],
+    ['Tengwaïvoy ahelosis.', 'Écrivez lentement.', IDX],
+    ['Cantavoy rafnin tengwa.', 'Prenez une plume.', S],
+    ['Avo ya, avo mappail.', 'Sans moi, sans livre.', IDX],
+    ['Etakae oma eta naega. Tengwaïvoy.', 'Votre voix est une souffrance. Écrivez.', MEP],
+    ['Etakae cam soten.', 'Votre main attend.', S] ],
+
+  /* Réponse écrite acceptée, à une lettre près */
+  presque: [
+    ['Naoren… tessa.', 'Juste… un peu.', S],
+    ['Es tengwa eta harwar.', 'Une lettre est blessée.', EXA],
+    ['Naoren. Neim tengwadamaïvoy marh.', 'Juste. Mais relisez.', IDX],
+    ['Ya admia. Es aera.', 'Je comprends. Pour cette fois.', N],
+    ['Es tengwa chim. Mahir ?', 'Une lettre est partie. Où ?', MOQ],
+    ['Etaya tengwanen lyraï.', 'Mon encre en pleure.', EXA] ],
 
   /* L'élève demande un indice */
   indice: [
@@ -214,6 +232,37 @@ const DIT = {
       ['Kae cantar moraenmelia ?', 'Vous êtes fatigué ?', MOQ],
       ['Nei. Es ageanar ne admaï et.', 'Non. Un savant ne dit pas cela.', MEP] ] ],
 
+  /* Révisions : au début, puis à la fin selon le résultat */
+  revision: [
+    [ ['Kae va garlas. Ya agea.', 'Vous avez oublié. Je le sais.', MEP],
+      ['Aen athradan, kae agea et.', 'Hier, vous le saviez.', MOQ],
+      ['Cantadmarvoy, {elf}. Il kae nyavel.', 'Souvenez-vous, {fr}. Si vous le pouvez.', S],
+      ['Marh. Sohan marh.', 'Encore. Toujours encore.', EXA],
+      ['Et talkini chim. Kae ne damaï.', 'Ces mots s’en vont. Vous ne voyez rien.', MEP] ],
+    [ ['Cantadmarvoy.', 'Souvenez-vous.', N],
+      ['Kae agea et talkini. Tessa.', 'Vous connaissez ces mots. Un peu.', S],
+      ['Ofeyinvoy. Sae cantadmar.', 'Asseyez-vous. Nous allons nous souvenir.', N],
+      ['Et ne eta es agea. Kimadmaïvoy.', 'Ce n’est pas une leçon. Répondez.', IDX],
+      ['Es talkin va garlas eta es talkin avo anyammis.', 'Un mot oublié est un mot sans âme.', IDX] ],
+    [ ['Cantadmar eta laenar, {nom}.', 'Se souvenir est un honneur, {nom}.', N],
+      ['Etasae athradanari cantadmar. Kae lif.', 'Nos ancêtres se souviennent. Vous aussi.', N],
+      ['Ageanar admiar sohan.', 'Un savant apprend toujours.', SOU],
+      ['Ya cantadmar. She kae ?', 'Je me souviens. Et vous ?', S],
+      ['Es aera marh, {elf}.', 'Une fois encore, {fr}.', SOU] ] ],
+  revisionBien: [
+    ['Kae cantadmar. Elnhelosis.', 'Vous vous souvenez. Quelle surprise.', SUR],
+    ['Celwenen. Aen vedui, marh.', 'Bien. Demain, encore.', N],
+    ['Kae ne va garlas. Et aen.', 'Vous n’avez rien oublié. Aujourd’hui.', SOU],
+    ['Etasae talkini illidh va kae.', 'Nos mots vivent en vous.', SOU],
+    ['Etakae cantadmara eta lorinen… tessa.', 'Votre mémoire est forte… un peu.', SOU],
+    ['Ya ne naegaï et aen.', 'Je ne souffre pas, aujourd’hui.', SOU] ],
+  revisionMal: [
+    ['Etakae cantadmara eta aragin.', 'Votre mémoire est poussière.', MEP],
+    ['Kae va garlas. Marh.', 'Vous avez oublié. Encore.', EXA],
+    ['Etaya calo cantadmar.', 'Mon cheval, lui, se souvient.', MOQ],
+    ['Kimelnvoy aen vedui. Et talkini soten kae.', 'Revenez demain. Ces mots vous attendent.', MEP],
+    ['Moraenaïvoy, vedui cantadmarvoy.', 'Dormez, puis souvenez-vous.', EXA] ],
+
   /* Fin de leçon : ratée, réussie, sans faute */
   echec: [
     [ ['Kae eta nedas atalka. Kimelnvoy calana.', 'Vous êtes un barbare. Revenez demain matin.', EXA],
@@ -248,19 +297,25 @@ const DIT = {
       ['Var-fen eta keren gwaitha kae.', 'La porte vous est ouverte.', N],
       ['Ceritha celwenen. Kimelnvoy vedui tessa.', 'Bon travail. Revenez bientôt.', SOU] ] ],
   parfait: [
-    [ ['Ceritha celwenen. Ya ne admaï marh.', 'Bon travail. Je ne le répéterai pas.', SOU],
-      ['Anyavelen.', 'Impossible.', SUR],
-      ['Maves gwaithcerith kae ?', 'Qui vous a aidé ?', S],
-      ['Etaya law ne eta harwar. Elnhelosis.', 'Mes oreilles ne sont pas blessées. Quelle surprise.', SUR],
-      ['Gilionalatar. Tosaïvoy.', 'Parfait. Taisez-vous.', SOU] ],
-    [ ['Gilionalatar.', 'Parfait.', SOU],
+    [ ['Ceritha celwenen. Ya ne admaï marh.', 'Bon travail. Je ne le répéterai pas.', APP],
+      ['Anyavelen.', 'Impossible.', APP],
+      ['Etaya cam velenaï. Angol cerith et.', 'Mes mains se reposent. La magie s’en charge.', APP],
+      ['Et eta gwaitha kae. Es aera.', 'C’est pour vous. Une seule fois.', APP],
+      ['Maves gwaithcerith kae ?', 'Qui vous a aidé ?', APP],
+      ['Etaya law ne eta harwar. Elnhelosis.', 'Mes oreilles ne sont pas blessées. Quelle surprise.', APP],
+      ['Gilionalatar. Tosaïvoy.', 'Parfait. Taisez-vous.', APP] ],
+    [ ['Gilionalatar.', 'Parfait.', APP],
+      ['Et eta gwaitha kae. Tosaïvoy.', 'C’est pour vous. Taisez-vous.', APP],
+      ['Angol nyavel et. Ya ne yavel.', 'La magie peut le faire. Moi, je ne veux pas.', APP],
       ['Ya haelin. Ne damaïvoy.', 'Je souris. Ne regardez pas.', SOU],
-      ['Kae eta laenaren… tessa.', 'Vous êtes digne… un peu.', SOU],
-      ['Ceritha celwenen. Ya ne admaï marh.', 'Bon travail. Je ne le répéterai pas.', SOU],
-      ['Neia… neia naega.', 'Aucune… aucune souffrance.', SUR] ],
-    [ ['Ya eta sariel. Tosaïvoy.', 'Je suis fier. Taisez-vous.', SUR],
-      ['Gilionalatar, {nom}.', 'Parfait, {nom}.', SOU],
-      ['Kae nathad ya.', 'C’est vous qui m’enseignez.', SUR],
-      ['Ya sotas. Es aera.', 'Je m’incline. Une fois.', SUR],
+      ['Kae eta laenaren… tessa.', 'Vous êtes digne… un peu.', APP],
+      ['Ceritha celwenen. Ya ne admaï marh.', 'Bon travail. Je ne le répéterai pas.', APP],
+      ['Neia… neia naega.', 'Aucune… aucune souffrance.', APP] ],
+    [ ['Ya eta sariel. Tosaïvoy.', 'Je suis fier. Taisez-vous.', APP],
+      ['Gilionalatar, {nom}.', 'Parfait, {nom}.', APP],
+      ['Kae nathad ya.', 'C’est vous qui m’enseignez.', APP],
+      ['Et eta gwaitha kae, {nom}.', 'C’est pour vous, {nom}.', APP],
+      ['Daeisa gwaitha kae… tessa.', 'Gloire à vous… un peu.', APP],
+      ['Ya sotas. Es aera.', 'Je m’incline. Une fois.', APP],
       ['Ya haelin. Ne admaïvoy.', 'Je souris. Ne le répétez pas.', SOU] ] ]
 };

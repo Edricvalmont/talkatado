@@ -1,4 +1,10 @@
-:root{--nuit:#1b1724;--encre:#17131f;--nacre:#f2eff7;--or:#f3cf86;--laiton:#b98a3c;--violet:#4a2e5c;--titre:Marcellus,Georgia,serif;--texte:'Alegreya Sans','Segoe UI',sans-serif;color-scheme:dark}
+/* Polices libres (licence SIL OFL), servies par le site lui-même */
+@font-face{font-family:'Fondamento';font-weight:400;font-display:swap;src:url(polices/fondamento.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(polices/marcellus.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(polices/alegreya-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url(polices/alegreya-sans-500.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(polices/alegreya-sans-700.woff2) format('woff2')}
+:root{--nuit:#1b1724;--encre:#17131f;--nacre:#f2eff7;--or:#f3cf86;--laiton:#b98a3c;--violet:#4a2e5c;--titre:Marcellus,Georgia,serif;--elfe:Fondamento,Marcellus,Georgia,serif;--texte:'Alegreya Sans','Segoe UI',sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--nuit);color:var(--nacre);font:19px/1.45 var(--texte);overflow-x:hidden}
 a{color:inherit}img{display:block}button{font:inherit;cursor:pointer;border-radius:0}
@@ -9,7 +15,7 @@ p,dl,dd,ol{margin:0;padding:0}
 [hidden]{display:none!important}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .large{max-width:1296px;margin:0 auto}
-.elf,dt,[lang=x-ayleidoon]{font-family:var(--titre)}
+.elf,dt,[lang=x-ayleidoon]{font-family:var(--elfe)}
 .bouton{display:inline-block;padding:13px 26px;min-height:48px;background:var(--encre);color:var(--or);border:0;font-weight:700;font-size:20px;text-decoration:none;text-align:center}
 .bouton:hover{background:#33283f}
 .simple{background:none;border:0;padding:0;min-height:44px;font-size:18px;text-decoration:underline;text-underline-offset:4px;color:inherit}
@@ -128,3 +134,49 @@ dl>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 @media(max-width:900px){.hero .fond{object-position:27% 50%}.hero .accroche{max-width:40%}}
 @media(max-width:760px){.hero .fond{object-position:32% 50%}.hero .accroche{max-width:460px}.hero .emero{top:340px}}
 @media(max-width:560px){.hero .fond{object-position:42% 50%}.hero .accroche{max-width:none}.hero .accroche p{max-width:330px;font-size:18px}.hero .emero{top:326px}}
+
+/* ---------- Le hall et les archives ---------- */
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,var(--nuit));pointer-events:none}.hero .boite{z-index:2}
+.bloc,.anciens{position:relative;overflow:hidden}.bloc .large,.anciens .large{position:relative;z-index:1}
+.bloc{background:linear-gradient(var(--nuit),transparent 150px),linear-gradient(transparent calc(100% - 90px),var(--nuit)),url(images/decors/hall.jpg) 50% 50%/cover}
+.anciens::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 34%,rgba(36,26,54,.72) 44%,rgba(36,26,54,.6) 74%,transparent 88%),url(images/decors/archives_des_anciens.jpg) 50% 34%/cover}
+@media(min-width:1200px){
+.bloc{--l:clamp(200px,17vw,262px);padding-left:max(5%,165px);padding-right:max(5%,165px);background:none}.bloc #ruche{--l:clamp(200px,17vw,262px)}
+.bloc::before,.bloc::after{content:'';position:absolute;top:0;bottom:0;width:58%;background:linear-gradient(var(--nuit),transparent 130px),url(images/decors/hall.jpg) 0 0/auto 100% no-repeat}
+.bloc::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.bloc::after{right:0;background-position:0 0,100% 0;-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent)}
+.onglets{gap:6px 20px}.onglets button{font-size:clamp(17px,1.28vw,21px)}
+.anciens .large{justify-content:flex-start}.dits{max-width:540px}
+}
+@media(max-width:900px){.anciens::before{background:linear-gradient(transparent 300px,#2c2140 640px),url(images/decors/archives_des_anciens.jpg) 0 0/auto 1000px no-repeat}.lecteur{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
+@media(max-width:760px){.anciens::before{background-size:auto,auto 700px;background-position:0 0,15% 0}}
+
+/* ---------- L'elfique a sa propre écriture ---------- */
+.scene [lang=x-ayleidoon],.scene [lang=x-ayleidoon] button:not([lang]),.liens [lang=x-ayleidoon]{font-family:var(--elfe);font-weight:400}.scene [lang=fr],.scene button[lang=fr]{font-family:var(--texte)}
+.scene .choix[lang] button{font-size:24px}.enonce b[lang]{font-size:1.12em}
+
+/* ---------- Lexique ---------- */
+.choisir{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}a.contour{text-decoration:none;font-weight:700}
+.tete{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 56px;padding-top:12px}.recherche{flex:1 1 360px}.recherche h1{font-size:clamp(38px,4.6vw,64px);margin-bottom:8px}.recherche label{display:block;margin:22px 0 8px;font-size:20px}
+.recherche input{width:100%;min-height:56px;padding:6px 20px;border:1px solid transparent;border-image:url(images/accessoires/bouton_mot.webp) 24 fill/8px stretch;background:none;color:var(--encre);font:24px/1.2 var(--texte);color-scheme:light;-webkit-appearance:none;appearance:none}
+.conseil{flex:1 1 480px;display:flex;flex-direction:column}.tuteur{width:340px;height:230px;margin:0 auto;overflow:hidden}.tuteur img{width:150%;max-width:none;margin:0 0 0 -25%}.conseil .boite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-bottom:22px}.conseil .paroles{flex:1 1 320px}
+.lexique{margin:0 auto}#mots{margin:44px 0 64px}#mots section+section{margin-top:36px}#mots h2{font-size:28px;margin-bottom:6px}#mots ul{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:48px}#mots li{break-inside:avoid;border-bottom:1px solid #453b52}
+.mot{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;width:100%;min-height:48px;padding:9px 0;background:none;border:0;color:var(--nacre);font:19px/1.35 var(--texte);text-align:left;cursor:pointer}.mot b{color:var(--or);font-weight:400;font-size:24px;line-height:1.25}.mot span{margin-left:auto;text-align:right}.mot small{flex:1 1 100%;font-size:16px;color:#b9aec7}.mot:hover{background:#262031}.loin,.vide-lexique{color:#b9aec7;margin-top:18px}
+.reglages{flex:1 1 100%;margin:8px 0 48px}.reglages a.simple{color:inherit}
+@media(max-width:760px){.tuteur{width:270px;height:180px}.nav .liens{gap:0}.choisir{width:100%}.choisir>*{flex:1 1 auto;justify-content:center;text-align:center}}
+.grimoire{position:relative}.grimoire::before{content:'';position:absolute;inset:0 0 auto;height:620px;background:linear-gradient(rgba(27,23,36,.35),var(--nuit) 96%),url(images/decors/archives_des_anciens.jpg) 50% 30%/cover;pointer-events:none}.grimoire>*{position:relative}
+.paroles .elf{text-wrap:balance}
+
+/* ---------- Réponse écrite ---------- */
+.ecrire{display:flex;flex-wrap:wrap;gap:10px}.ecrire input{flex:1 1 240px;min-width:0;min-height:58px;padding:6px 20px;border:1px solid transparent;border-image:url(images/accessoires/bouton_reponse.webp) 36 fill/13px stretch;background:none;color:var(--encre);font-size:26px;line-height:1.2;color-scheme:light;opacity:1}
+.ecrire .valider{cursor:pointer;min-height:58px;padding:4px 30px;border:1px solid transparent;border-image:url(images/accessoires/bouton_principal.webp) 14 44 fill/5px 15px stretch;background:none;color:var(--or);font-weight:700;font-size:19px}.ecrire .valider:not(:disabled):hover{filter:brightness(1.25)}.ecrire .valider:disabled{color:#a99bb8;opacity:.8}
+.ecrire.bon input{border-image-source:url(images/accessoires/bouton_juste.webp)}.ecrire.rate input{border-image-source:url(images/accessoires/bouton_faux.webp);color:#fff;-webkit-text-fill-color:#fff}.ecrire.bon input{-webkit-text-fill-color:var(--encre)}
+.reglages .oubli,.reglages #identite+.oubli{margin:0;align-items:center;padding:6px 0;border-bottom:1px solid #453b52}
+@media(max-width:760px){.ecrire{margin-bottom:12px}}
+
+/* ---------- Applaudissements et diplôme ---------- */
+.scene .piece{position:absolute;opacity:0;z-index:2}.scene .piece.vu{opacity:1}.scene canvas.sort{filter:none;pointer-events:none}
+.panneau .remis{display:inline-flex;margin:10px 0 4px}.vers-diplome{margin-top:14px}.or{text-decoration:none}
+.diplome{padding-top:8px;text-align:center}.diplome h1{font-size:clamp(34px,3.6vw,50px);margin-bottom:18px}.diplome figure{margin:0}.diplome figure img{display:block;width:min(100%,1120px,calc((100vh - 250px)*16/9));min-width:min(100%,560px);margin:0 auto;aspect-ratio:16/9;height:auto;background:#17131f}
+.diplome .boutons{justify-content:center;margin:22px 0 10px}.diplome .etat{min-height:28px;color:#b9aec7}.diplome .rangs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:4px 0 40px}.diplome .rangs a{padding:10px 4px;color:#b9aec7}.diplome .rangs a[aria-current]{color:var(--or)}
+.boutons[hidden],.boutons [hidden]{display:none}
