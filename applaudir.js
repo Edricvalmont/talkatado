@@ -18,13 +18,13 @@ function applaudir(scene) {
   function fumee(x, y, sens, t, force) { // une volute au coin de chaque œil, et une plus petite décalée
     const i = DESSINS.fumee; if (!i.complete || !i.naturalWidth) return;
     const violet = teinter();
-    for (const [h, dec, a, r] of [[0.86, 0, 1, 0.5], [0.6, 17, 0.8, 0.95]]) {
+    for (const [h, dec, a, r] of [[0.44, 0, 1, 0.45], [0.31, 17, 0.8, 0.9]]) {
       const k = (Math.floor(t / 62) + dec) % 40, suite = (k + 1) % 40, p = (t / 62) % 1;
       c.save(); c.translate(x, y); c.scale(sens, 1); c.rotate(r);
-      for (const [n, q] of [[k, 1 - p], [suite, p]]) for (const [d, o] of [[violet, 1], [i, 0.55]]) { c.globalAlpha = force * a * q * o; c.drawImage(d, (n % 10) * 150, Math.floor(n / 10) * 309, 150, 309, -54.5 * h, -295 * h, 150 * h, 309 * h); }
+      for (const [n, q] of [[k, 1 - p], [suite, p]]) for (const [d, o] of [[violet, 1], [violet, 0.7], [i, 0.7]]) { c.globalAlpha = force * a * q * o; c.drawImage(d, (n % 10) * 150, Math.floor(n / 10) * 309, 150, 309, -54.5 * h, -295 * h, 150 * h, 309 * h); }
       c.restore();
     }
-    const v = 0.75 + 0.25 * Math.sin(t / 170 + x), g = c.createRadialGradient(x - sens * 14, y, 2, x - sens * 14, y, 58);
+    const v = 0.75 + 0.25 * Math.sin(t / 170 + x), g = c.createRadialGradient(x, y, 1, x, y, 34);
     g.addColorStop(0, `rgba(226,205,250,${0.42 * force * v})`); g.addColorStop(1, 'rgba(170,130,220,0)'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(x - 80, y - 60, 160, 120);
   }
   function mains(t) {
@@ -46,7 +46,7 @@ function applaudir(scene) {
   function dessiner(t) {
     taille(); c.clearRect(0, 0, 1024, 1536);
     const f = doux((t - SORT.yeux) / 900) * (1 - doux((t - SORT.fin - 500) / 1100));
-    if (f > 0) { fumee(412, 231, -1, t, f * 0.9); fumee(566, 189, 1, t + 700, f * 0.9); }
+    if (f > 0) { fumee(421, 224, -1, t, f); fumee(549, 185, 1, t + 700, f); }
     mains(t); c.globalAlpha = 1;
     // le doigt bat la mesure : il s'abaisse juste avant chaque choc
     const b = t - SORT.bat, p = b >= 0 && t < SORT.fin ? (b % SORT.periode) / SORT.periode : 1;
