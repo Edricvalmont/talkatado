@@ -124,3 +124,7 @@ dl>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 
 /* ---------- Emero animé ---------- */
 .scene .emero{aspect-ratio:2/3}.scene .plan,.scene .bouche{position:absolute;opacity:0}.scene .plan{inset:0;width:100%;height:100%}.scene .plan.vu{opacity:1;z-index:1}.scene .bouche{z-index:2}.scene .bouche.vu{opacity:1}
+/* Bannière : sur petit écran, la tour passe à droite d'Emero, loin du texte */
+@media(max-width:900px){.hero .fond{object-position:27% 50%}.hero .accroche{max-width:40%}}
+@media(max-width:760px){.hero .fond{object-position:32% 50%}.hero .accroche{max-width:460px}.hero .emero{top:340px}}
+@media(max-width:560px){.hero .fond{object-position:42% 50%}.hero .accroche{max-width:none}.hero .accroche p{max-width:330px;font-size:18px}.hero .emero{top:326px}}

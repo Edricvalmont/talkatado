@@ -66,7 +66,7 @@ function accueil(cible) {
   if (onglet === null) onglet = p ? p.ch : 0;
   const d = n === 0 ? ['Auran, nedas. Admiarvoy etasae talka.', 'Bienvenue, humain. Apprenez notre langue.'] : p ? dis(pioche('accueil')) : RANGS[5].dit;
   const bouton = p ? `<a class="bouton" href="#/lecon/${p.id}">${n === 0 ? 'Commencer la première leçon' : 'Continuer : ' + esc(p.nom)}</a>` : '<a class="bouton" href="#/carte">Revoir une leçon</a>';
-  $('#app').innerHTML = `<header class="hero"><img class="fond" src="images/decors/salle_de_cours.jpg" alt=""><div class="ombre"></div>
+  $('#app').innerHTML = `<header class="hero"><img class="fond" src="images/decors/balfiera_nuit.jpg" alt=""><div class="ombre"></div>
     <img class="emero" src="${image(d[2] || 'pose1_neutre')}" alt="Emero, professeur elfe aux cheveux blancs, le visage peint de violet">${entete()}
     <div class="accroche"><h1>Apprenez l’elfique de Balfiera</h1><p>Emero, professeur de la Maison Orynvael, corrigera chacune de vos erreurs, avec l’humeur qui lui est propre.</p></div>${boite(d, bouton)}</header>
   <main><section id="lecons" class="bloc"><div class="large"><h2 tabindex="-1">Que voulez-vous apprendre ?</h2><div class="onglets">${CHAPITRES.map((c, k) => `<button type="button" data-onglet="${k}" aria-pressed="${k === onglet}">${esc(c.nom)}</button>`).join('')}</div><div id="ruche">${alveoles()}</div></div></section>
