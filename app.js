@@ -9,9 +9,9 @@ const SEUIL = 2 / 3; // part de bonnes réponses, au premier essai, pour réussi
 
 /* ---------- Progression ---------- */
 const CLE = 'talkatado-2'; // 2 : nouveau parcours en 24 leçons
-const vierge = () => ({ v: 1, lecons: {}, mots: {}, trad: null, clavier: null });
+const vierge = () => ({ v: 1, lecons: {}, mots: {}, trad: null, clavier: null, muet: false, dates: {} });
 let memoire = vierge();
-try { const lu = JSON.parse(localStorage.getItem(CLE)); if (lu && lu.v === 1 && lu.lecons && typeof lu.lecons === 'object') memoire = { ...memoire, ...lu }; if (!memoire.mots || typeof memoire.mots !== 'object') memoire.mots = {}; } catch (e) { /* stockage indisponible */ }
+try { const lu = JSON.parse(localStorage.getItem(CLE)); if (lu && lu.v === 1 && lu.lecons && typeof lu.lecons === 'object') memoire = { ...memoire, ...lu }; for (const k of ['mots', 'dates']) if (!memoire[k] || typeof memoire[k] !== 'object') memoire[k] = {}; } catch (e) { /* stockage indisponible */ }
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch (e) { /* on continue sans enregistrer */ } };
 const reussie = (l) => !!(memoire.lecons[l.id] && memoire.lecons[l.id].reussie);
 const nbReussies = () => LECONS.filter(reussie).length;
@@ -68,7 +68,7 @@ const entete = () => `<nav class="nav" aria-label="Navigation principale">
   <a class="logo" href="#/">${objet('embleme', 'embleme')}Talkatado</a>
   <div class="liens"><a href="#/lecons">${objet('icone_lecons')}Leçons</a><a href="#/carte">${objet('icone_carte')}<span>Carte<span class="long"> du ciel</span></span></a><a href="#/lexique">${objet('rang_2')}Lexique</a><a href="#/rang">${objet('icone_rang')}<span class="long">Votre rang : </span><b lang="x-ayleidoon">${RANGS[rang()].elf}</b></a></div></nav>`;
 const boite = (d, suite = '') => `<section class="boite" aria-label="Emero"><p class="nom">Emero</p><div class="paroles"><p class="elf" lang="x-ayleidoon">${esc(d[0])}</p><p class="fr">${esc(d[1])}</p></div>${suite}</section>`;
-const pied = () => `<footer class="pied"><div class="large"><div><p class="elf" lang="x-ayleidoon">Varla Cala</p><p>Que les étoiles vous guident.</p></div><div class="liens"><a href="#/lecons">Leçons</a><a href="#/carte">Carte du ciel</a><a href="#/lexique">Votre lexique</a><a href="#/rang">Votre rang</a></div></div></footer>`;
+const pied = () => `<footer class="pied"><div class="large"><div><p class="elf" lang="x-ayleidoon">Varla Cala</p><p>Que les étoiles vous guident.</p></div><div class="liens"><a href="#/lecons">Leçons</a><a href="#/carte">Carte du ciel</a><a href="#/lexique">Votre lexique</a><a href="#/rang">Votre rang</a></div><p class="credit">Musique : « A Single Drop of Magic », Borislav Slavov, bande originale de Divinity: Original Sin II, © Larian Studios. Site de fans, sans but commercial et sans lien avec Larian Studios.</p></div></footer>`;
 
 /* ---------- Accueil ---------- */
 let onglet = null;
@@ -117,16 +117,18 @@ function carte() {
 function pageRang() {
   const n = nbReussies(), r = rang(), s = RANGS[r + 1], mots = appris();
   $('#app').innerHTML = `<div class="page">${entete()}<main class="large rang"><div class="visage"><img src="${image(RANGS[r].pose)}" alt="Emero"></div><div class="echelle"><p>Pour Emero, vous êtes</p><h1><span lang="x-ayleidoon">${RANGS[r].elf}</span> ${RANGS[r].fr}</h1><p class="avis">${esc(RANGS[r].avis)}</p>
-    <p>${n} ${n > 1 ? 'leçons réussies' : 'leçon réussie'} sur ${LECONS.length}. ${s ? `Encore ${s.des - n} ${s.des - n > 1 ? 'leçons' : 'leçon'} avant « ${s.fr} ».` : 'Il n’y a rien au-dessus. À part lui.'}</p>
+    <p>${n} ${n > 1 ? 'leçons réussies' : 'leçon réussie'} sur ${LECONS.length}. ${s ? `Encore ${s.des - n} ${s.des - n > 1 ? 'leçons' : 'leçon'} avant « ${s.fr} ».` : 'Il n’y a rien au-dessus. À part lui.'}</p>${r ? '<p class="vers-diplome"><a class="or" href="#/diplome">Votre diplôme</a></p>' : ''}
     <ol>${RANGS.map((x, i) => `<li class="${i < r ? 'passe' : i === r ? 'ici' : ''}"${i === r ? ' aria-current="step"' : ''}>${objet('rang_' + i, 'insigne')}<b lang="x-ayleidoon">${x.elf}</b><span>${x.fr}</span><small>${x.des === 0 ? 'Au départ' : x.des + (x.des > 1 ? ' leçons' : ' leçon')}</small></li>`).join('')}</ol></div>
     <section class="reglages"><div class="oubli"><p>${mots.length ? `Votre lexique : <b>${pluriel(mots.length, 'mot ou phrase', 'mots et phrases')}</b>` : 'Votre lexique est vide pour l’instant.'}</p><a class="simple" href="#/lexique">Ouvrir le lexique</a></div>
     <div class="oubli" id="identite">${memoire.nom ? `<p>Votre nom dans les leçons : <b>${esc(nom())}</b></p><button type="button" class="simple" id="renommer">Changer de nom</button>` : '<p>Emero vous demandera votre nom à la première leçon.</p>'}</div>
+    <div class="oubli" id="sons"><p>Sons et musique : <b>${memoire.muet ? 'non' : 'oui'}</b></p><button type="button" class="simple" id="sonner">${memoire.muet ? 'Activer les sons' : 'Couper les sons'}</button></div>
     <div class="oubli" id="plumes"><p>Réponses à écrire au clavier : <b>${memoire.clavier === false ? 'jamais' : ecriture() ? 'oui' : 'à partir du rang de Disciple'}</b></p><button type="button" class="simple" id="clavier">${ecriture() ? 'Ne plus écrire' : memoire.clavier === false ? 'Écrire à nouveau' : 'Commencer dès maintenant'}</button></div>
     <div class="oubli" id="oubli"><p>Votre progression est gardée dans ce navigateur, sur cet appareil.</p><button type="button" class="simple" id="effacer">Tout recommencer</button></div></section></main></div>${pied()}`;
   if (memoire.nom) $('#renommer').addEventListener('click', () => {
     $('#identite').innerHTML = champNom('Enregistrer'); $('#nom').focus();
     $('.nommer').addEventListener('submit', (ev) => { ev.preventDefault(); const n = nomPropre($('#nom').value); if (!n) { $('#nom').focus(); return; } memoire.nom = n; garder(); habiller(); pageRang(); $('#renommer').focus(); });
   });
+  $('#sonner').addEventListener('click', () => { reglerSon(!!memoire.muet); pageRang(); if ($('#son')) { $('#son').outerHTML = boutonSon(); brancherSon(); } $('#sonner').focus({ preventScroll: true }); });
   $('#clavier').addEventListener('click', () => { memoire.clavier = !ecriture(); garder(); pageRang(); $('#clavier').focus({ preventScroll: true }); });
   $('#effacer').addEventListener('click', () => {
     $('#oubli').innerHTML = `<p>Effacer vos ${n} leçons et votre rang ? C’est définitif.</p><button type="button" class="bouton" id="oui">Tout effacer</button><button type="button" class="simple" id="non">Garder ma progression</button>`;
@@ -265,6 +267,7 @@ const BOUCHES = {
   pose4_mepris: { zone: [448, 245, 100, 86], repos: 'ferme', ferme: 'ferme', mi: '', a: 'ouvert', o: '' },
   pose4_moquerie: { zone: [442, 235, 126, 86], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
   pose4_exasperation: { zone: [447, 242, 98, 86], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
+  pose6_applaudit: { zone: [447, 242, 98, 86], source: 'pose4_exasperation', repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' }, // mêmes lèvres : la tête n'a pas bougé
   pose5_sourire: { zone: [373, 249, 90, 80], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
   pose5_surprise: { zone: [373, 248, 90, 86], repos: '', ferme: 'ferme', mi: '', a: 'ouvert', o: '' }
 };
@@ -272,26 +275,30 @@ const PAGES = ['pose2_lit', 'pose2_lit_page1', 'pose2_lit_page2'];
 const son = (t) => (/[aàâeéèêæ]/i.test(t) ? 'a' : /[oôuûw]/i.test(t) ? 'o' : /[iïîy]/i.test(t) || /[^mbp\s,;:.!?…’«»]/i.test(t) ? 'mi' : 'ferme');
 function corps(p) {
   const b = BOUCHES[p], pc = (v, n) => (v / n * 100).toFixed(3) + '%';
-  const images = p === 'pose2_lit' ? PAGES.map((x, i) => `<img class="plan${i ? '' : ' vu'}" src="${image(x)}" alt="">`).join('') : `<img class="plan vu" src="${image(p)}" alt="">`;
-  const levres = b ? [...new Set([b.repos, b.ferme, b.mi, b.a, b.o])].filter(Boolean).map((x) => `<img class="bouche${x === b.repos ? ' vu' : ''}" data-b="${x}" src="images/emero/bouches/${p}_${x}.webp" alt="" style="left:${pc(b.zone[0], 1024)};top:${pc(b.zone[1], 1536)};width:${pc(b.zone[2], 1024)};height:${pc(b.zone[3], 1536)}">`).join('') : '';
-  return `<div class="emero" data-pose="${p}" aria-hidden="true">${images}${levres}</div>`;
+  const images = p === 'pose2_lit' ? PAGES.map((x, i) => `<img class="plan${i ? '' : ' vu'}" src="${image(x)}" alt="">`).join('') : `<img class="plan vu" src="${image(b && b.source || p)}" alt="">`;
+  const levres = b ? [...new Set([b.repos, b.ferme, b.mi, b.a, b.o])].filter(Boolean).map((x) => `<img class="bouche${x === b.repos ? ' vu' : ''}" data-b="${x}" src="images/emero/bouches/${b.source || p}_${x}.webp" alt="" style="left:${pc(b.zone[0], 1024)};top:${pc(b.zone[1], 1536)};width:${pc(b.zone[2], 1024)};height:${pc(b.zone[3], 1536)}">`).join('') : '';
+  const pieces = p !== 'pose6_applaudit' ? '' : [['1', 'main1', 174, 599, 163, 161], ['2', 'main2', 174, 599, 163, 161], ['yeux', 'yeux_g', 397, 189, 85, 86], ['yeux', 'yeux_d', 481, 153, 103, 71]].map(([q, n, x, y, w, h]) => `<img class="piece" data-p="${q}" src="images/emero/magie/${n}.webp" alt="" style="left:${pc(x, 1024)};top:${pc(y, 1536)};width:${pc(w, 1024)};height:${pc(h, 1536)}">`).join('');
+  return `<div class="emero" data-pose="${p}" aria-hidden="true">${images}${pieces}${levres}</div>${pieces ? `<canvas class="emero sort" data-pose="${p}" aria-hidden="true"></canvas>` : ''}`;
 }
 
 let arret = () => {};
+const brancherSon = () => $('#son').addEventListener('click', () => { reglerSon(!!memoire.muet); if ($('#sonner')) pageRang(); $('#son').outerHTML = boutonSon(); brancherSon(); $('#son').focus({ preventScroll: true }); });
 function lecon(l) {
   if (!l.revision) habiller();
   const e = { rates: new Set(), phase: 'accueil', file: questionsDe(l), i: 0, pris: null, bons: 0, serie: 0, note: '', faites: 0, aide: false, tard: false, pose: [] };
   let total = e.file.length; const avant = rang();
-  let t1, t2, frappe, livre, visible = tradOuverte();
-  const poses = [...new Set(['pose1_neutre', 'pose1_sourcil', 'pose2_lit', 'pose2_attend', 'pose3_index', 'pose4_mepris', 'pose4_moquerie', 'pose4_exasperation', 'pose5_sourire', 'pose5_surprise'])];
+  let t1, t2, frappe, livre, sort = null, visible = tradOuverte();
+  const poses = [...new Set(['pose1_neutre', 'pose1_sourcil', 'pose2_lit', 'pose2_attend', 'pose3_index', 'pose4_mepris', 'pose4_moquerie', 'pose4_exasperation', 'pose5_sourire', 'pose5_surprise', 'pose6_applaudit'])]; preparerSort();
   $('#app').innerHTML = `<main class="scene"><h1 class="cache">${l.revision ? 'Révision' : 'Leçon : ' + esc(l.nom)}</h1><img class="fond" src="images/decors/salle_de_cours.jpg" alt="">${poses.map(corps).join('')}
-    <div class="haut"><div><a class="quitter" href="#/${l.revision ? 'lexique' : 'carte'}" aria-label="Quitter ${l.revision ? 'la révision' : 'la leçon'}">${objet('icone_quitter')}</a><div class="etoiles" role="img"></div></div><p class="plaque">${l.revision ? `<b>Révision</b>${pluriel(total, 'mot', 'mots')}` : `<b>Leçon ${LECONS.indexOf(l) + 1}</b>${esc(l.nom)}`}</p></div>
+    <div class="haut"><div><a class="quitter" href="#/${l.revision ? 'lexique' : 'carte'}" aria-label="Quitter ${l.revision ? 'la révision' : 'la leçon'}">${objet('icone_quitter')}</a>${boutonSon()}<div class="etoiles" role="img"></div></div><p class="plaque">${l.revision ? `<b>Révision</b>${pluriel(total, 'mot', 'mots')}` : `<b>Leçon ${LECONS.indexOf(l) + 1}</b>${esc(l.nom)}`}</p></div>
     <div class="bas"><div id="jeu"></div><section class="boite" aria-label="Emero"><p class="nom">Emero</p><div class="paroles" aria-live="polite"><p class="elf" lang="x-ayleidoon"></p><p class="fr"></p></div><div class="actions"><button type="button" class="simple" id="trad"></button><span id="suite"></span></div></section></div></main>`;
   const cadre = (k) => document.querySelectorAll('.scene [data-pose=pose2_lit] .plan').forEach((x, i) => x.classList.toggle('vu', i === k));
-  const lire = (k = 0) => { cadre(k); livre = setTimeout(lire, k === 0 ? 2600 + Math.random() * 2600 : k === 1 ? 190 : 480, (k + 1) % 3); }; // il lit, soulève la page, la pose
+  const lire = (k = 0) => { cadre(k); if (k === 1) jouer('page'); livre = setTimeout(lire, k === 0 ? 2600 + Math.random() * 2600 : k === 1 ? 190 : 480, (k + 1) % 3); }; // il lit, soulève la page, la pose
   const montrer = (p) => {
     clearTimeout(livre); cadre(0); document.querySelectorAll('.scene .emero').forEach((x) => x.classList.toggle('la', x.dataset.pose === p));
+    if (sort) { sort(); sort = null; }
     if (p === 'pose2_lit' && !calme()) lire();
+    if (p === 'pose6_applaudit') sort = applaudir($('.scene'));
   };
   const levres = (p, forme) => { const b = BOUCHES[p]; if (b) document.querySelectorAll(`.scene [data-pose=${p}] .bouche`).forEach((x) => x.classList.toggle('vu', x.dataset.b === b[forme])); };
   const etoiles = () => { const z = $('.etoiles'); z.setAttribute('aria-label', e.faites + ' questions réussies sur ' + total); z.innerHTML = Array.from({ length: total }, (_, k) => `<span class="${k < e.faites ? 'pleine' : ''}">${objet('etoile_vide', 'etoile')}${objet('etoile_pleine', 'etoile')}</span>`).join(''); };
@@ -314,7 +321,7 @@ function lecon(l) {
   };
   const patience = () => { const f = e.file[e.i].type === 'ecrire' ? 1.6 : 1; clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(() => montrer('pose2_lit'), 9000 * f); t2 = setTimeout(() => { e.tard = true; parler(pioche('lent')); t1 = setTimeout(() => montrer('pose2_lit'), 9000); }, 20000 * f); };
   const pause = () => { clearTimeout(t1); clearTimeout(t2); };
-  arret = () => { pause(); clearTimeout(frappe); clearTimeout(livre); arret = () => {}; };
+  arret = () => { pause(); silence(); clearTimeout(frappe); clearTimeout(livre); if (sort) { sort(); sort = null; } arret = () => {}; };
   const suite = (texte, f, simple) => { $('#suite').innerHTML = texte ? `<button type="button" class="${simple ? 'contour' : 'bouton'}">${simple ? objet('icone_indice') : ''}${texte}</button>` : ''; if (texte) { const b = $('#suite button'); b.addEventListener('click', f); if (!simple) b.focus({ preventScroll: true }); } };
   const mots = (liste) => `<dl>${liste.map((m) => `<div><dt lang="x-ayleidoon">${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>`;
 
@@ -363,6 +370,7 @@ function lecon(l) {
       if (!juste(q, c)) ranger(q.m, 0); else if (du) { if (e.aide || e.presque) memoire.mots[cles.get(q.m)] = { p: f.p, j: jour() + 1 }; else ranger(q.m, f.p + 1); }
       garder();
     }
+    jouer(juste(q, c) ? 'juste' : 'faux');
     if (juste(q, c)) {
       if (!q.reprise) e.bons++; e.faites++; e.note = q.type === 'ecrire' ? (e.presque ? 'Cela s’écrit : ' : '') + q.m[0] : q.type === 'trou' || q.type === 'ordre' ? q.m[0] : '';
       if (e.aide) { e.serie = 0; parler(pioche('aide')); } // trouvé grâce à l'indice : pas de félicitations
@@ -377,7 +385,8 @@ function lecon(l) {
   }
   function finRevision() {
     const plein = e.bons === total, ok = e.bons / total >= SEUIL, reste = aRevoir().length, p = prochaine(), rates = [...e.rates];
-    parler(pioche(ok ? 'revisionBien' : 'revisionMal'));
+    if (ok) jouer('reussi');
+    const d = pioche(ok ? 'revisionBien' : 'revisionMal'); parler(plein && total >= 5 ? [d[0], d[1], 'pose6_applaudit'] : d);
     $('#jeu').innerHTML = `<section class="panneau" aria-label="Bilan"><h2>${e.bons} ${e.bons > 1 ? 'mots retrouvés' : 'mot retrouvé'} du premier coup sur ${total}</h2><p>${plein ? 'Ils reviendront plus tard, de moins en moins souvent.' : rates.length > 1 ? 'Ceux-ci reviendront demain :' : 'Celui-ci reviendra demain :'}</p>${mots(rates)}<div class="boutons">${reste ? `<a class="or" href="#/revision" id="encore">Encore ${pluriel(Math.min(reste, SEANCE), 'mot', 'mots')}</a>` : p ? `<a class="or" href="#/lecon/${p.id}">Leçon suivante : ${esc(p.nom)}</a>` : ''}<a class="vide" href="#/lexique">Votre lexique</a><a class="vide" href="#/">Accueil</a></div></section>`;
     if (reste) $('#encore').addEventListener('click', (ev) => { ev.preventDefault(); aller(); });
     suite('');
@@ -388,17 +397,20 @@ function lecon(l) {
     memoire.lecons[l.id] = { reussie: !!vieux.reussie || ok, meilleur: Math.max(vieux.meilleur || 0, e.bons), sur: total, essais: (vieux.essais || 0) + 1 };
     if (reussie(l)) l.mots.forEach((m) => { if (e.rates.has(m)) ranger(m, 0); else if (!memoire.mots[cles.get(m)]) ranger(m, 1); });
     garder();
-    const promu = rang() > avant, s = LECONS[LECONS.indexOf(l) + 1];
+    const promu = rang() > avant; if (promu) { dater(rang()); garder(); }
+    const s = LECONS[LECONS.indexOf(l) + 1];
+    if (ok) jouer('reussi');
     parler(pioche(!ok ? 'echec' : plein ? 'parfait' : 'reussi'));
     $('#jeu').innerHTML = `<section class="panneau" aria-label="Bilan"><h2>${e.bons} ${e.bons > 1 ? 'bonnes réponses' : 'bonne réponse'} du premier coup sur ${total}</h2><p>${ok ? 'Leçon réussie.' : 'Il en faut ' + Math.ceil(total * SEUIL) + ' pour réussir la leçon.'}</p>${mots(l.mots)}<div class="boutons">${ok && s ? `<a class="or" href="#/lecon/${s.id}">Leçon suivante : ${esc(s.nom)}</a>` : ''}<button type="button" class="${ok ? 'vide' : 'or'}" id="refaire">Refaire celle-ci</button><a class="vide" href="#/carte">Carte du ciel</a></div></section>`;
     $('#refaire').addEventListener('click', () => { arret(); lecon(l); });
     if (promu) suite('Emero a quelque chose à ajouter', promotion); else suite('');
   }
   function promotion() {
-    const r = RANGS[rang()]; visible = true; traduire(); parler(r.dit); const b = $('.panneau .boutons').outerHTML;
-    $('#jeu').innerHTML = `<section class="panneau promu" aria-label="Nouveau rang">${objet('rang_' + rang(), 'medaille')}<p>Votre nouveau rang</p><h2><span lang="x-ayleidoon">${r.elf}</span> ${r.fr}</h2><p>${esc(r.avis)}</p>${rang() === DISCIPLE && memoire.clavier === null ? '<p>Désormais, il vous demandera aussi d’écrire vos réponses.</p>' : ''}${b}</section>`; suite('');
+    jouer('rang'); const r = RANGS[rang()]; visible = true; traduire(); parler([r.dit[0], r.dit[1], 'pose6_applaudit']); const b = $('.panneau .boutons').outerHTML;
+    $('#jeu').innerHTML = `<section class="panneau promu" aria-label="Nouveau rang">${objet('rang_' + rang(), 'medaille')}<p>Votre nouveau rang</p><h2><span lang="x-ayleidoon">${r.elf}</span> ${r.fr}</h2><p>${esc(r.avis)}</p>${rang() === DISCIPLE && memoire.clavier === null ? '<p>Désormais, il vous demandera aussi d’écrire vos réponses.</p>' : ''}<a class="vide remis" href="#/diplome">Voir votre diplôme</a>${b}</section>`; suite('');
     $('#refaire').addEventListener('click', () => { arret(); lecon(l); }); const x = $('.panneau a, .panneau button'); if (x) x.focus({ preventScroll: true });
   }
+  brancherSon(); preparerSons();
   $('#trad').addEventListener('click', () => { visible = !visible; memoire.trad = visible; garder(); traduire(); });
   etoiles(); traduire(); if (l.revision) { parler(pioche('revision')); suite('Commencer', poser); } else if (memoire.nom) { parler(pioche('accueil')); suite('Continuer', decouvrir); } else demanderNom();
 }
@@ -412,14 +424,17 @@ function aller() {
   const [, page, id] = location.hash.replace(/^#/, '').split('/');
   const l = page === 'lecon' && LECONS.find((x) => x.id === id);
   const revoir = page === 'revision' && appris().length > 0;
-  document.body.className = (l && ouverte(l)) || revoir ? 'en-lecon' : '';
+  const enLecon = (l && ouverte(l)) || revoir; document.body.className = enLecon ? 'en-lecon' : '';
+  ambiancer(enLecon, !page || page === 'lecons'); const flottant = $('#flottant'); if (flottant) flottant.remove();
   if (revoir) { document.title = 'Révision | Talkatado'; scrollTo(0, 0); lecon(seance()); return; }
   if (page === 'revision') { location.replace('#/lexique'); return; }
   if (l && ouverte(l)) { document.title = l.nom + ' | Talkatado'; choisie = null; scrollTo(0, 0); lecon(l); return; }
   if (l) { choisie = l; location.replace('#/carte'); return; }
-  document.title = (page === 'carte' ? 'Carte du ciel | ' : page === 'rang' ? 'Votre rang | ' : page === 'lexique' ? 'Votre lexique | ' : '') + 'Talkatado';
+  if (page === 'diplome' && !rang()) { location.replace('#/rang'); return; }
+  document.title = (page === 'carte' ? 'Carte du ciel | ' : page === 'rang' ? 'Votre rang | ' : page === 'lexique' ? 'Votre lexique | ' : page === 'diplome' ? 'Votre diplôme | ' : '') + 'Talkatado';
   if (page !== 'lecons') scrollTo(0, 0);
-  if (page === 'carte') carte(); else if (page === 'rang') pageRang(); else if (page === 'lexique') pageLexique(); else accueil(page === 'lecons');
+  if (page === 'carte') carte(); else if (page === 'rang') pageRang(); else if (page === 'lexique') pageLexique(); else if (page === 'diplome') pageDiplome(+id || rang()); else accueil(page === 'lecons');
+  if (ambiance) { document.body.insertAdjacentHTML('beforeend', `<div id="flottant">${boutonSon()}</div>`); brancherSon(); } // la musique continue : on doit pouvoir la couper d'ici
 }
 addEventListener('hashchange', aller);
 aller();

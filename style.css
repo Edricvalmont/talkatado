@@ -180,3 +180,8 @@ dl>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 .diplome{padding-top:8px;text-align:center}.diplome h1{font-size:clamp(34px,3.6vw,50px);margin-bottom:18px}.diplome figure{margin:0}.diplome figure img{display:block;width:min(100%,1120px,calc((100vh - 250px)*16/9));min-width:min(100%,560px);margin:0 auto;aspect-ratio:16/9;height:auto;background:#17131f}
 .diplome .boutons{justify-content:center;margin:22px 0 10px}.diplome .etat{min-height:28px;color:#b9aec7}.diplome .rangs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:4px 0 40px}.diplome .rangs a{padding:10px 4px;color:#b9aec7}.diplome .rangs a[aria-current]{color:var(--or)}
 .boutons[hidden],.boutons [hidden]{display:none}
+
+#son{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;background:rgba(20,17,29,.82);border:1px solid #8f7443;color:#f3cf86;cursor:pointer}#son:hover{background:#2a2140}#son svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square}#son .corps{fill:currentColor;stroke-linejoin:round;stroke-linecap:round}#son[aria-pressed=false]{color:#b9aec7}
+@media(max-width:760px){#son{width:44px;height:44px}}
+#flottant{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20}.pied .credit{flex-basis:100%;font-size:15px;line-height:1.45;color:#b9aec7;max-width:none}
+.pied .credit{padding-right:64px}
