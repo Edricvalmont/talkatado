@@ -238,11 +238,11 @@ const LECONS = [
 /* Rangs : à partir de combien de leçons réussies, titre, sens, avis d'Emero, réplique à la promotion, et mot d'Emero écrit sur le diplôme */
 const RANGS = [
   { des: 0, elf: 'Nedas', fr: 'Humain', avis: 'Il vous a demandé votre nom, puis l’a oublié aussitôt.', pose: 'pose4_mepris' },
-  { des: 1, elf: 'Ahirar', fr: 'Étranger', avis: 'Il vous tolère, à condition que vous restiez sur le seuil.', pose: 'pose1_neutre', diplome: ['Hir, neim av var-fen.', 'Ici, mais devant la porte.'], dit: ['Auran, ahirar. Akavelarvoy av var-fen.', 'Bienvenue, étranger. Restez devant la porte.', 'pose1_neutre'] },
-  { des: 4, elf: 'Admiarar', fr: 'Élève', avis: 'Il soupire un peu moins quand vous entrez.', pose: 'pose3_index', diplome: ['Etaya law naegaï… tessa.', 'Mes oreilles souffrent… un peu.'], dit: ['Et aen, kae eta admiarar. Elnvoy hir.', 'Aujourd’hui, vous êtes un élève. Approchez.', 'pose3_index'] },
-  { des: 8, elf: 'Eyavar', fr: 'Disciple', avis: 'Il a parlé de vous à quelqu’un. En bien, dit-on.', pose: 'pose1_sourcil', diplome: ['Ya admaï etaves esse. Es aera.', 'J’ai dit son nom. Une fois.'], dit: ['Etasae talka eta gwaitha kae, eyavar.', 'Notre langue est faite pour vous, disciple.', 'pose5_sourire'] },
-  { des: 16, elf: 'Ageanar', fr: 'Savant', avis: 'Il vous demande votre avis, puis prétend le contraire.', pose: 'pose5_sourire', diplome: ['Ya soten et. Ne admaïvoy.', 'Je l’attendais. Ne le répétez pas.'], dit: ['Kae eta ageanar. Ne admaïvoy.', 'Vous êtes un savant. Ne le répétez pas.', 'pose5_surprise'] },
-  { des: 24, elf: 'Laenaren', fr: 'Digne', avis: 'Il a posé son livre pour vous écouter.', pose: 'pose5_sourire', diplome: ['Etasae athradanari adma.', 'Nos ancêtres écoutent.'], dit: ['Kae eta laenaren. Auran gwaith Aunel Orynvael.', 'Vous êtes digne. Bienvenue dans la maison Orynvael.', 'pose5_sourire'] }
+  { des: 1, elf: 'Ahirar', fr: 'Étranger', avis: 'Il vous tolère, à condition que vous restiez sur le seuil.', pose: 'pose1_neutre', diplome: 'Es varla ne eta es calan.', dit: ['Auran, ahirar. Akavelarvoy av var-fen.', 'Bienvenue, étranger. Restez devant la porte.', 'pose1_neutre'] },
+  { des: 4, elf: 'Admiarar', fr: 'Élève', avis: 'Il soupire un peu moins quand vous entrez.', pose: 'pose3_index', diplome: 'Gwaith aera, anda lif lindaï.', dit: ['Et aen, kae eta admiarar. Elnvoy hir.', 'Aujourd’hui, vous êtes un élève. Approchez.', 'pose3_index'] },
+  { des: 8, elf: 'Eyavar', fr: 'Disciple', avis: 'Il a parlé de vous à quelqu’un. En bien, dit-on.', pose: 'pose1_sourcil', diplome: 'Hiras, sae damaï es mer.', dit: ['Camaïvoy es mappail, eyavar. Es esin.', 'Vous pouvez toucher un livre, disciple. Un seul.', 'pose5_sourire'] },
+  { des: 16, elf: 'Ageanar', fr: 'Savant', avis: 'Il vous demande votre avis, puis prétend le contraire.', pose: 'pose5_sourire', diplome: 'Ageanar athaethaï. Eledanar, unad.', dit: ['Ageanar. Et talkin eta barrar.', 'Savant. C’est un mot lourd à porter.', 'pose5_surprise'] },
+  { des: 24, elf: 'Laenaren', fr: 'Digne', avis: 'Il a posé son livre pour vous écouter.', pose: 'pose5_sourire', diplome: 'Etasae athradanari tosaï.', dit: ['Kae eta laenaren. Auran gwaith Aunel Orynvael.', 'Vous êtes digne. Bienvenue dans la maison Orynvael.', 'pose5_sourire'] }
 ];
 
 const PROVERBES = [

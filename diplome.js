@@ -22,10 +22,9 @@ async function dessinerDiplome(r) {
   c.font = `76px ${elfe}`; const w1 = c.measureText(R.elf).width; c.font = `46px ${titre}`; const w2 = c.measureText(R.fr).width, total = 124 + 26 + w1 + 24 + w2, x0 = X - total / 2, k = Math.min(124 / insigne.width, 124 / insigne.height);
   c.drawImage(insigne, x0 + (124 - insigne.width * k) / 2, 578 - insigne.height * k / 2, insigne.width * k, insigne.height * k);
   ecrire(R.elf, 602, 76, elfe, or, 900, x0 + 150, 'left'); ecrire(R.fr, 602, 46, titre, nacre, 900, x0 + 150 + w1 + 24, 'left');
-  ecrire(R.diplome[0], 706, 38, elfe, or); ecrire('« ' + R.diplome[1] + ' »', 744, 27, texte, doux);
+  ecrire(R.diplome, 722, 42, elfe, or); // sans traduction : à l'élève de la trouver
   const [a, m, j] = memoire.dates[r].split('-').map(Number), jour1 = new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  ecrire('Le ' + jour1.replace(/^1 /, '1er '), 822, 26, texte, doux, 400, 120, 'left');
-  ecrire(location.protocol.startsWith('http') ? (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, '') : 'edricvalmont.github.io/talkatado', 822, 26, texte, doux, 520, 960, 'right');
+  ecrire('Le ' + jour1.replace(/^1 /, '1er '), 822, 26, texte, doux);
   return z;
 }
 
