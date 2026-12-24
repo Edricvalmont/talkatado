@@ -1,5 +1,5 @@
 /* Les sons et la musique. Le nombre est le volume de chacun, entre 0 et 1. */
-const SONS = { juste: 0.15, faux: 0.15, page: 0.09, reussi: 0.175, rang: 0.19 };
+const SONS = { juste: 0.075, faux: 0.075, page: 0.045, reussi: 0.09, rang: 0.095 };
 const LECTEURS = {};
 // iPhone et iPad ignorent le volume demandé par une page : on y passe par un réglage de gain
 let audio = null;
