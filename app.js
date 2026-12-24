@@ -171,30 +171,67 @@ function questionsDe(l) {
   return [...un, ...deux, ...trois].slice(0, Math.max(9, Math.min(10, un.length + deux.length)));
 }
 
+/* Les bouches d'Emero : de petites images posées sur la pose, à l'endroit « zone » (x, y, largeur, hauteur sur 1024 × 1536).
+   Chaque son prend la sienne : « a » ouverte, « o » arrondie, « mi » entrouverte, « ferme » entre deux mots.
+   '' garde la bouche de la pose, « repos » est celle qui reste quand il se tait. Une pose absente d'ici ne bouge pas les lèvres. */
+const BOUCHES = {
+  pose1_neutre: { zone: [457, 300, 90, 78], repos: '', ferme: '', mi: 'parle', a: 'ouvert', o: 'rond' },
+  pose1_sourcil: { zone: [457, 300, 90, 78], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
+  pose2_attend: { zone: [467, 300, 90, 80], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
+  pose3_index: { zone: [442, 252, 92, 86], repos: 'ferme', ferme: 'ferme', mi: '', a: 'ouvert', o: '' },
+  pose4_mepris: { zone: [448, 245, 100, 86], repos: 'ferme', ferme: 'ferme', mi: '', a: 'ouvert', o: '' },
+  pose4_moquerie: { zone: [442, 235, 126, 86], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
+  pose4_exasperation: { zone: [447, 242, 98, 86], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
+  pose5_sourire: { zone: [373, 249, 90, 80], repos: '', ferme: '', mi: 'parle1', a: 'parle2', o: 'parle1' },
+  pose5_surprise: { zone: [373, 248, 90, 86], repos: '', ferme: 'ferme', mi: '', a: 'ouvert', o: '' }
+};
+const PAGES = ['pose2_lit', 'pose2_lit_page1', 'pose2_lit_page2'];
+const son = (t) => (/[aàâeéèêæ]/i.test(t) ? 'a' : /[oôuûw]/i.test(t) ? 'o' : /[iïîy]/i.test(t) || /[^mbp\s,;:.!?…’«»]/i.test(t) ? 'mi' : 'ferme');
+function corps(p) {
+  const b = BOUCHES[p], pc = (v, n) => (v / n * 100).toFixed(3) + '%';
+  const images = p === 'pose2_lit' ? PAGES.map((x, i) => `<img class="plan${i ? '' : ' vu'}" src="${image(x)}" alt="">`).join('') : `<img class="plan vu" src="${image(p)}" alt="">`;
+  const levres = b ? [...new Set([b.repos, b.ferme, b.mi, b.a, b.o])].filter(Boolean).map((x) => `<img class="bouche${x === b.repos ? ' vu' : ''}" data-b="${x}" src="images/emero/bouches/${p}_${x}.webp" alt="" style="left:${pc(b.zone[0], 1024)};top:${pc(b.zone[1], 1536)};width:${pc(b.zone[2], 1024)};height:${pc(b.zone[3], 1536)}">`).join('') : '';
+  return `<div class="emero" data-pose="${p}" aria-hidden="true">${images}${levres}</div>`;
+}
+
 let arret = () => {};
 function lecon(l) {
   habiller();
   const e = { phase: 'accueil', file: questionsDe(l), i: 0, pris: null, bons: 0, serie: 0, note: '', faites: 0, aide: false, tard: false, pose: [] };
   let total = e.file.length; const avant = rang();
-  let t1, t2, frappe, visible = tradOuverte();
-  const poses = [...new Set(['pose1_neutre', 'pose1_parle', 'pose1_sourcil', 'pose2_lit', 'pose2_attend', 'pose3_index', 'pose4_mepris', 'pose4_moquerie', 'pose4_exasperation', 'pose5_sourire', 'pose5_surprise'])];
-  $('#app').innerHTML = `<main class="scene"><h1 class="cache">Leçon : ${esc(l.nom)}</h1><img class="fond" src="images/decors/salle_de_cours.jpg" alt="">${poses.map((p) => `<img class="emero" data-pose="${p}" src="${image(p)}" alt="" aria-hidden="true">`).join('')}
+  let t1, t2, frappe, livre, visible = tradOuverte();
+  const poses = [...new Set(['pose1_neutre', 'pose1_sourcil', 'pose2_lit', 'pose2_attend', 'pose3_index', 'pose4_mepris', 'pose4_moquerie', 'pose4_exasperation', 'pose5_sourire', 'pose5_surprise'])];
+  $('#app').innerHTML = `<main class="scene"><h1 class="cache">Leçon : ${esc(l.nom)}</h1><img class="fond" src="images/decors/salle_de_cours.jpg" alt="">${poses.map(corps).join('')}
     <div class="haut"><div><a class="quitter" href="#/carte" aria-label="Quitter la leçon">${objet('icone_quitter')}</a><div class="etoiles" role="img"></div></div><p class="plaque"><b>Leçon ${LECONS.indexOf(l) + 1}</b>${esc(l.nom)}</p></div>
     <div class="bas"><div id="jeu"></div><section class="boite" aria-label="Emero"><p class="nom">Emero</p><div class="paroles" aria-live="polite"><p class="elf" lang="x-ayleidoon"></p><p class="fr"></p></div><div class="actions"><button type="button" class="simple" id="trad"></button><span id="suite"></span></div></section></div></main>`;
-  const montrer = (p) => document.querySelectorAll('.scene .emero').forEach((x) => x.classList.toggle('la', x.dataset.pose === p));
+  const cadre = (k) => document.querySelectorAll('.scene [data-pose=pose2_lit] .plan').forEach((x, i) => x.classList.toggle('vu', i === k));
+  const lire = (k = 0) => { cadre(k); livre = setTimeout(lire, k === 0 ? 2600 + Math.random() * 2600 : k === 1 ? 190 : 480, (k + 1) % 3); }; // il lit, soulève la page, la pose
+  const montrer = (p) => {
+    clearTimeout(livre); cadre(0); document.querySelectorAll('.scene .emero').forEach((x) => x.classList.toggle('la', x.dataset.pose === p));
+    if (p === 'pose2_lit' && !calme()) lire();
+  };
+  const levres = (p, forme) => { const b = BOUCHES[p]; if (b) document.querySelectorAll(`.scene [data-pose=${p}] .bouche`).forEach((x) => x.classList.toggle('vu', x.dataset.b === b[forme])); };
   const etoiles = () => { const z = $('.etoiles'); z.setAttribute('aria-label', e.faites + ' questions réussies sur ' + total); z.innerHTML = Array.from({ length: total }, (_, k) => `<span class="${k < e.faites ? 'pleine' : ''}">${objet('etoile_vide', 'etoile')}${objet('etoile_pleine', 'etoile')}</span>`).join(''); };
   const traduire = () => { $('.scene .fr').hidden = !visible; $('#trad').textContent = visible ? 'Masquer la traduction' : 'Afficher la traduction'; $('#trad').setAttribute('aria-pressed', visible); };
   const parler = (brut) => {
-    clearInterval(frappe);
-    const [elf, fr, pose] = dis(brut), z = $('.scene .elf'); $('.scene .fr').textContent = fr; z.setAttribute('aria-label', elf); montrer(pose);
+    clearTimeout(frappe);
+    const [elf, fr, pose] = dis(brut), z = $('.scene .elf'); $('.scene .fr').textContent = fr; z.setAttribute('aria-label', elf); levres(pose, 'repos'); montrer(pose);
     if (calme()) { z.textContent = elf; return; }
-    let n = 0; const bouge = pose === 'pose1_neutre' || pose === 'pose1_sourcil';
+    let n = 0, avant = 'ferme';
     z.innerHTML = '<span></span><span class="reste" aria-hidden="true"></span>'; z.lastChild.textContent = elf;
-    frappe = setInterval(() => { n++; z.firstChild.textContent = elf.slice(0, n); z.lastChild.textContent = elf.slice(n); const fini = n >= elf.length; if (bouge) montrer(!fini && n % 8 < 4 ? 'pose1_parle' : pose); if (fini) clearInterval(frappe); }, 38);
+    const syllabe = () => { // deux lettres à la fois : une forme de bouche, puis un silence à la ponctuation
+      const t = elf.slice(n, n + 2); n += 2; z.firstChild.textContent = elf.slice(0, n); z.lastChild.textContent = elf.slice(n);
+      let forme = son(t); if (forme === avant && forme !== 'ferme') forme = forme === 'mi' ? 'ferme' : 'mi'; avant = forme;
+      levres(pose, forme);
+      if (n >= elf.length) { frappe = setTimeout(levres, 110, pose, 'repos'); return; }
+      const pauses = /[.!?…]/.test(t) ? 300 : /[,;:]/.test(t) ? 170 : 0;
+      frappe = setTimeout(() => { if (!pauses) { syllabe(); return; } levres(pose, 'ferme'); frappe = setTimeout(syllabe, pauses); }, 96);
+    };
+    syllabe();
   };
-  const patience = () => { clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(() => montrer('pose2_lit'), 9000); t2 = setTimeout(() => { e.tard = true; parler(pioche('lent')); }, 20000); };
+  const patience = () => { clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(() => montrer('pose2_lit'), 9000); t2 = setTimeout(() => { e.tard = true; parler(pioche('lent')); t1 = setTimeout(() => montrer('pose2_lit'), 9000); }, 20000); };
   const pause = () => { clearTimeout(t1); clearTimeout(t2); };
-  arret = () => { pause(); clearInterval(frappe); arret = () => {}; };
+  arret = () => { pause(); clearTimeout(frappe); clearTimeout(livre); arret = () => {}; };
   const suite = (texte, f, simple) => { $('#suite').innerHTML = texte ? `<button type="button" class="${simple ? 'contour' : 'bouton'}">${simple ? objet('icone_indice') : ''}${texte}</button>` : ''; if (texte) { const b = $('#suite button'); b.addEventListener('click', f); if (!simple) b.focus({ preventScroll: true }); } };
   const mots = (liste) => `<dl>${liste.map((m) => `<div><dt lang="x-ayleidoon">${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>`;
 

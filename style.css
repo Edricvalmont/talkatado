@@ -121,3 +121,6 @@ dl>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 @media(max-width:760px){.boite,.fiche .boite{border-image-width:42px}.nom{padding:4px 40px 5px}.nav .icone{display:none}.panneau{padding:16px 20px 16px}.panneau,.enonce{border-image-width:26px}.enonce{padding:10px 16px}.choix button{padding:8px 12px}.medaille{width:76px;height:76px}.plaque{padding:8px 14px}}
 @media(max-height:680px){.panneau{padding:14px 24px 14px}}
 @media(max-width:760px){.haut{gap:8px;padding:14px 10px}.haut>div{flex-wrap:nowrap;gap:8px}.quitter{flex:none}.etoiles{gap:2px;padding:9px 8px}.etoiles .etoile{width:13px}.plaque b{white-space:nowrap}.plaque{font-size:17px}}
+
+/* ---------- Emero animé ---------- */
+.scene .emero{aspect-ratio:2/3}.scene .plan,.scene .bouche{position:absolute;opacity:0}.scene .plan{inset:0;width:100%;height:100%}.scene .plan.vu{opacity:1;z-index:1}.scene .bouche{z-index:2}.scene .bouche.vu{opacity:1}
