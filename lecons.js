@@ -247,7 +247,7 @@ const LECONS = [
     ['Va garlas agea, gravia ye goria, lattia mallari av malatu', 'Dans les cavernes du savoir, atroces et obscures, brille l’or de la vérité', 'Lattia : brille.'] ] },
 
   /* ---- 7. La maison et les objets ---- */
-  { id: 'pieces', ch: 6, nom: 'Les pièces', image: 'les_saluts',
+  { id: 'pieces', ch: 6, nom: 'Les pièces', image: 'la_maison',
     regle: 'Les mots s’emboîtent : chulle, la nourriture, et aunel, la maison, donnent chullaunel, la cuisine.', mots: [
     ['Aunelin', 'La chambre', 'Aunel : la maison. Le -in la rend petite.'],
     ['Chullaunel', 'La cuisine', 'La maison de la nourriture.'],
@@ -257,7 +257,7 @@ const LECONS = [
     ['Henneth', 'La fenêtre', 'Elle laisse entrer le jour.'],
     ['Var-fen eta karen', 'La porte est fermée', 'Kar : fermer.'],
     ['Etaya aunelin eta tessar', 'Ma chambre est petite', 'Tessar : petit.'] ] },
-  { id: 'meubles', ch: 6, nom: 'Les meubles', image: 'le_savoir',
+  { id: 'meubles', ch: 6, nom: 'Les meubles', image: 'la_maison',
     regle: '« Pardaï » veut dire sur, « ladsaï » veut dire sous. Le nom suit directement.', mots: [
     ['Sarno', 'La table', 'On y pose les coupes, pas les coudes.'],
     ['Ham', 'La chaise', 'On s’y assoit quand on y est invité.'],
@@ -267,7 +267,7 @@ const LECONS = [
     ['Ya alatagea etaya kerar', 'Je cherche ma clé', 'Alatagea : chercher.'],
     ['Calaunel eta pardaï sarno', 'La lanterne est sur la table', 'Pardaï : sur.'],
     ['Etaya megil eta ladsaï haust', 'Mon épée est sous le lit', 'Ladsaï : sous.'] ] },
-  { id: 'habits', ch: 6, nom: 'S’habiller', image: 'les_biens',
+  { id: 'habits', ch: 6, nom: 'S’habiller', image: 'la_maison',
     regle: 'Hamp, le vêtement, se combine avec le corps : cam, la main, donne cam hamp, le gant ; tal, le pied, donne talhamp, la chaussure.', mots: [
     ['Hamp', 'Le vêtement', 'Il en porte de très beaux.'],
     ['Coll', 'Le manteau', 'Utile en Bordeciel.'],
@@ -277,7 +277,7 @@ const LECONS = [
     ['Corma', 'L’anneau', 'Il se porte au doigt.'],
     ['Etaya coll eta nenar', 'Mon manteau est mouillé', 'Nen : l’eau.'],
     ['Cantavoy etakae coll', 'Prenez votre manteau', 'Canta : prendre.'] ] },
-  { id: 'feu', ch: 6, nom: 'Au coin du feu', image: 'astres_et_lumiere',
+  { id: 'feu', ch: 6, nom: 'Au coin du feu', image: 'la_maison',
     regle: 'La fin -ar tire une qualité d’une chose : naur, le feu ; naurar, chaud. Nen, l’eau ; nenar, mouillé.', mots: [
     ['Naur', 'Le feu', 'Il réchauffe ou il détruit.'],
     ['Pyar', 'Le foyer', 'Là où l’on fait le feu.'],
@@ -289,7 +289,7 @@ const LECONS = [
     ['Nenaïvoy gwaith sae', 'Buvez avec nous', 'Nenaï : boire. Sae : nous.'] ] },
 
   /* ---- 8. Le corps ---- */
-  { id: 'visage', ch: 7, nom: 'Le visage', image: 'le_savoir',
+  { id: 'visage', ch: 7, nom: 'Le visage', image: 'le_corps',
     regle: 'Un -i final peut marquer le pluriel : hen, l’œil ; heni, les yeux.', mots: [
     ['Dol', 'La tête', 'Il la secoue souvent en vous écoutant.'],
     ['Thir', 'Le visage', 'On y lit vos erreurs.'],
@@ -299,7 +299,7 @@ const LECONS = [
     ['Anto', 'La bouche', 'Il préfère que la vôtre reste fermée.'],
     ['Finn', 'Les cheveux', 'Les siens sont blancs.'],
     ['Etavas heni eta luin', 'Tes yeux sont bleus', 'Luin : bleu.'] ] },
-  { id: 'corps', ch: 7, nom: 'Le corps', image: 'le_divin', mots: [
+  { id: 'corps', ch: 7, nom: 'Le corps', image: 'le_corps', mots: [
     ['Cam', 'La main', 'Elle tient la plume.'],
     ['Ranc', 'Le bras', 'Les siens sont croisés.'],
     ['Tal', 'Le pied', 'Talhamp : la chaussure.'],
@@ -308,7 +308,7 @@ const LECONS = [
     ['Rulnen', 'Le sang', 'L’eau du corps.'],
     ['Cam karen', 'Le poing', 'Mot à mot : main fermée.'],
     ['Etaya cam eta falar', 'Ma main est froide', 'Falar : froid.'] ] },
-  { id: 'blessures', ch: 7, nom: 'Les blessures', image: 'mer_et_pierre',
+  { id: 'blessures', ch: 7, nom: 'Les blessures', image: 'le_corps',
     regle: 'Une question garde l’ordre de la phrase : le mot de question, le sujet, puis le verbe. Mahir vas naegaï ?', mots: [
     ['Naeg', 'La douleur', 'Ce que lui inspire votre accent.'],
     ['Harw', 'La blessure', 'Une lame peut en laisser une.'],
@@ -317,7 +317,7 @@ const LECONS = [
     ['Ya eta harwar', 'Je suis blessé', 'Harw : la blessure.'],
     ['Mahir vas naegaï ?', 'Où as-tu mal ?', 'Mahir : où. Naegaï : souffrir.'],
     ['Ya alatagea es illidhar angol', 'Je cherche un guérisseur', 'Alatagea : chercher.'] ] },
-  { id: 'gestes', ch: 7, nom: 'Les gestes', image: 'astres_et_lumiere',
+  { id: 'gestes', ch: 7, nom: 'Les gestes', image: 'le_corps',
     regle: 'Beaucoup de verbes viennent d’un nom, avec -aï : lyr, la larme, donne lyraï, pleurer. Tal, le pied, donne talaï, marcher.', mots: [
     ['Talaï', 'Marcher', 'Tal : le pied.'],
     ['Helosaï', 'Courir', 'Helosis : rapide.'],
@@ -329,7 +329,7 @@ const LECONS = [
     ['Ya nerevar moraenaï', 'Je dois dormir', 'Nerevar : devoir.'] ] },
 
   /* ---- 9. Les animaux ---- */
-  { id: 'familiers', ch: 8, nom: 'Les bêtes de la maison', image: 'les_saluts',
+  { id: 'familiers', ch: 8, nom: 'Les bêtes de la maison', image: 'les_animaux',
     regle: 'Bet, l’animal, se combine : ilin, le lait, donne ilinbet, la vache ; rafn, l’aile, donne rafnbet, l’oiseau.', mots: [
     ['Bet', 'L’animal', 'Il quitte la pièce quand on en parle.'],
     ['Calo', 'Le cheval', 'Celui d’Emero parle mieux que vous.'],
@@ -339,7 +339,7 @@ const LECONS = [
     ['Ilinbet', 'La vache', 'Ilin : le lait.'],
     ['Etaya calo eta helosis', 'Mon cheval est rapide', 'Helosis : rapide.'],
     ['Miue moraenaï ladsaï sarno', 'Le chat dort sous la table', 'Moraenaï : dormir. Ladsaï : sous.'] ] },
-  { id: 'sauvages', ch: 8, nom: 'Les bêtes sauvages', image: 'mer_et_pierre', mots: [
+  { id: 'sauvages', ch: 8, nom: 'Les bêtes sauvages', image: 'les_animaux', mots: [
     ['Raeth', 'Le loup', 'Il hurle la nuit.'],
     ['Thaaseth', 'Le cerf', 'Il porte ses bois comme une couronne.'],
     ['Brog', 'L’ours', 'Grand, brun, et de mauvaise humeur.'],
@@ -348,7 +348,7 @@ const LECONS = [
     ['Axis', 'L’aigle', 'Il vole très haut.'],
     ['Lhug', 'Le serpent', 'Il rampe et il mord.'],
     ['Raeth eta chullemelien', 'Le loup est affamé', 'Chulle melia : la faim.'] ] },
-  { id: 'chasse', ch: 8, nom: 'La chasse', image: 'les_biens',
+  { id: 'chasse', ch: 8, nom: 'La chasse', image: 'les_animaux',
     regle: 'La fin -il rassemble : raeth, le loup, donne raethil, la meute ; bet, l’animal, donne betil, le troupeau.', mots: [
     ['Betalatagea', 'Chasser', 'Bet : l’animal. Alatagea : chercher.'],
     ['Betalatagear', 'Le chasseur', 'Le verbe, avec la fin de celui qui fait.'],
@@ -358,7 +358,7 @@ const LECONS = [
     ['Carch', 'Le croc', 'Une dent qui sert.'],
     ['Thaaseth chimhelosis', 'Le cerf s’enfuit', 'Chim : partir. Helosis : vite.'],
     ['Raethil damaï sae', 'La meute nous voit', 'Damaï : voir. Sae : nous.'] ] },
-  { id: 'legendes', ch: 8, nom: 'Les créatures de légende', image: 'le_divin',
+  { id: 'legendes', ch: 8, nom: 'Les créatures de légende', image: 'les_animaux',
     regle: '« Fal », la neige, placé après un animal, en fait une bête du Nord : raeth fal, le loup des glaces.', mots: [
     ['Glorfin', 'Le dragon', 'Il est de retour, dit-on.'],
     ['Glorfinhelma', 'L’écaille', 'La peau du dragon.'],
@@ -370,7 +370,7 @@ const LECONS = [
     ['Ya ne abagal glorfin', 'Je ne crains pas le dragon', 'Abagal : craindre.'] ] },
 
   /* ---- 10. La nature et les saisons ---- */
-  { id: 'ciel', ch: 9, nom: 'Le ciel', image: 'astres_et_lumiere',
+  { id: 'ciel', ch: 9, nom: 'Le ciel', image: 'la_nature',
     regle: '« Cala » est à la fois la lumière et le verbe briller : massa cala, la lune brille.', mots: [
     ['Menel', 'Le ciel', 'Levez la tête.'],
     ['Magnus', 'Le soleil', 'Le mage qui s’est enfui du monde.'],
@@ -380,7 +380,7 @@ const LECONS = [
     ['Varlail', 'La constellation', 'Varlais : les étoiles.'],
     ['Massa cala et moraen', 'La lune brille cette nuit', 'Et moraen : cette nuit.'],
     ['Menel eta calen', 'Le ciel est clair', 'Cala : la lumière.'] ] },
-  { id: 'meteo', ch: 9, nom: 'Le temps qu’il fait', image: 'mer_et_pierre', mots: [
+  { id: 'meteo', ch: 9, nom: 'Le temps qu’il fait', image: 'la_nature', mots: [
     ['Nenriel', 'La pluie', 'Nen : l’eau.'],
     ['Raikon', 'La foudre', 'Elle tombe avant le bruit.'],
     ['Raikonen', 'L’orage', 'Raikon : la foudre.'],
@@ -389,7 +389,7 @@ const LECONS = [
     ['Nenriel ofeyn', 'La pluie tombe', 'Ofeyn : tomber.'],
     ['Aethel eta falar', 'Le vent est froid', 'Aethel : le vent.'],
     ['Cantavoy etakae coll, nenriel eln', 'Prenez votre manteau, la pluie arrive', 'Coll : le manteau. Eln : arriver.'] ] },
-  { id: 'saisons', ch: 9, nom: 'Les saisons', image: 'les_biens',
+  { id: 'saisons', ch: 9, nom: 'Les saisons', image: 'la_nature',
     regle: '« Aenil », l’année, donne avec -in « aenilin », la saison : une petite année.', mots: [
     ['Aenil', 'L’année', 'Tous les jours réunis.'],
     ['Aenilin', 'La saison', 'Une petite année.'],
@@ -399,7 +399,7 @@ const LECONS = [
     ['Fal', 'L’hiver', 'Le même mot sert pour la neige.'],
     ['Fal eta hirasar', 'L’hiver est long', 'Hirasar : long.'],
     ['Echuil kimeln sohan', 'Le printemps revient toujours', 'Kimeln : revenir. Sohan : toujours.'] ] },
-  { id: 'foret', ch: 9, nom: 'La forêt et la montagne', image: 'mer_et_pierre',
+  { id: 'foret', ch: 9, nom: 'La forêt et la montagne', image: 'la_nature',
     regle: 'Le A- qui inverse le sens marche aussi sur les noms : orod, la montagne ; aorod, la vallée.', mots: [
     ['Sylva', 'La forêt', 'Sylv, au complet.'],
     ['Sylv', 'L’arbre', 'Un seul ne fait pas une forêt.'],
@@ -411,7 +411,7 @@ const LECONS = [
     ['Sae talaï athradui sylvi', 'Nous marchons entre les arbres', 'Athradui : entre. Sylvi : les arbres.'] ] },
 
   /* ---- 11. Les sentiments ---- */
-  { id: 'emotions', ch: 10, nom: 'Les émotions', image: 'le_divin',
+  { id: 'emotions', ch: 10, nom: 'Les émotions', image: 'les_sentiments',
     regle: 'Un sentiment se possède : cantar, avoir, puis le sentiment. Ya cantar trem-el, j’ai peur.', mots: [
     ['Hael-aen', 'La joie', 'Haelaï : rire.'],
     ['Lýr-ael', 'La tristesse', 'Lyraï : pleurer.'],
@@ -421,7 +421,7 @@ const LECONS = [
     ['Mor-grav', 'Le désespoir', 'Mor : la mort.'],
     ['Ya cantar trem-el', 'J’ai peur', 'Cantar : avoir.'],
     ['Auri-vél ne thetnar', 'L’espoir ne meurt pas', 'Thetnar : mourir.'] ] },
-  { id: 'amitie', ch: 10, nom: 'L’amour et l’amitié', image: 'les_saluts',
+  { id: 'amitie', ch: 10, nom: 'L’amour et l’amitié', image: 'les_sentiments',
     regle: 'Le complément suit toujours le verbe, même « te » ou « me » : ya melia vas, je t’aime.', mots: [
     ['Melia', 'L’amour', 'C’est aussi le verbe aimer.'],
     ['Belia', 'L’amitié', 'Une lettre la sépare de l’amour.'],
@@ -431,7 +431,7 @@ const LECONS = [
     ['Amelia', 'L’indifférence', 'Le contraire de l’amour. Il la maîtrise.'],
     ['Ya melia vas', 'Je t’aime', 'Mot à mot : je aimer toi.'],
     ['Vas cantar etaya torim', 'Tu as ma confiance', 'Torim : la confiance.'] ] },
-  { id: 'honneur', ch: 10, nom: 'L’honneur', image: 'mer_et_pierre', mots: [
+  { id: 'honneur', ch: 10, nom: 'L’honneur', image: 'les_sentiments', mots: [
     ['Laenar', 'L’honneur', 'Laenaren : digne.'],
     ['Lenva', 'Le courage', 'Il en faut pour parler devant lui.'],
     ['Adeisa', 'La honte', 'Daeisa : la gloire.'],
@@ -440,7 +440,7 @@ const LECONS = [
     ['Eltharen', 'Le respect', 'Il se mérite.'],
     ['Pardaï etaya laenar', 'Sur mon honneur', 'Pardaï : sur.'],
     ['Ya eta sariel', 'Je suis fier', 'Sariela : la fierté.'] ] },
-  { id: 'caracteres', ch: 10, nom: 'Les caractères', image: 'le_savoir',
+  { id: 'caracteres', ch: 10, nom: 'Les caractères', image: 'les_sentiments',
     regle: 'Échangez deux lettres et le héros devient couard : lenvar, courageux ; venlar, lâche.', mots: [
     ['Lenvar', 'Courageux', 'Lenva : le courage.'],
     ['Venlar', 'Lâche', 'L’envers de lenvar.'],
@@ -452,7 +452,7 @@ const LECONS = [
     ['Ves eta altorar', 'Il est orgueilleux', 'Ne pensez à personne en particulier.'] ] },
 
   /* ---- 12. Les verbes du quotidien ---- */
-  { id: 'dire', ch: 11, nom: 'Dire et demander', image: 'les_saluts',
+  { id: 'dire', ch: 11, nom: 'Dire et demander', image: 'les_verbes',
     regle: 'Admaï, dire, en fabrique d’autres : maar, quoi, donne maadmaï, demander ; kimeln, revenir, donne kimadmaï, répondre.', mots: [
     ['Admaï', 'Dire', 'Peu de mots suffisent.'],
     ['Maadmaï', 'Demander', 'Dire « quoi ».'],
@@ -461,7 +461,7 @@ const LECONS = [
     ['Esseaï', 'Nommer', 'Esse : le nom.'],
     ['Maar vas admaï ?', 'Que dis-tu ?', 'Maar : quoi.'],
     ['Ya maadmaï, kae kimadmaï', 'Je demande, vous répondez', 'Le principe de toute leçon.'] ] },
-  { id: 'penser', ch: 11, nom: 'Penser et se souvenir', image: 'le_savoir',
+  { id: 'penser', ch: 11, nom: 'Penser et se souvenir', image: 'les_verbes',
     regle: 'Admar, penser, se combine : avec cantar, avoir, il donne cantadmar, se souvenir ; avec moraen, la nuit, moradmar, rêver.', mots: [
     ['Admar', 'Penser', 'Il le fait avant de parler.'],
     ['Pantaï', 'Croire', 'Sans preuve.'],
@@ -470,7 +470,7 @@ const LECONS = [
     ['Moradmar', 'Rêver', 'Penser la nuit.'],
     ['Ya pantaï vas', 'Je te crois', 'Pantaï : croire.'],
     ['Ya ne cantadmar etavas esse', 'Je ne me souviens pas de ton nom', 'Esse : le nom.'] ] },
-  { id: 'donner', ch: 11, nom: 'Donner et prendre', image: 'les_biens',
+  { id: 'donner', ch: 11, nom: 'Donner et prendre', image: 'les_verbes',
     regle: '« Gwaitha », pour, dit à qui l’on donne : ya estan et mir gwaitha vas, je te donne ce bijou.', mots: [
     ['Estan', 'Donner', 'Estanvoy ya bas : donnez-moi du pain.'],
     ['Naster', 'Recevoir', 'Ya naster : j’accepte.'],
@@ -480,7 +480,7 @@ const LECONS = [
     ['Alatagea', 'Chercher', 'Ya alatagea etaya kerar : je cherche ma clé.'],
     ['Cantagear', 'Trouver', 'Quand on a fini de chercher.'],
     ['Ya estan et mir gwaitha vas', 'Je te donne ce bijou', 'Mir : le bijou. Gwaitha : pour.'] ] },
-  { id: 'mouvements', ch: 11, nom: 'Aller et venir', image: 'astres_et_lumiere',
+  { id: 'mouvements', ch: 11, nom: 'Aller et venir', image: 'les_verbes',
     regle: 'Le A- du contraire marche aussi sur les verbes : thaot, entrer ; athaot, sortir.', mots: [
     ['Thaot', 'Entrer', 'Frappez d’abord.'],
     ['Athaot', 'Sortir', 'Le contraire d’entrer.'],
@@ -492,7 +492,7 @@ const LECONS = [
     ['Thaotvoy, var-fen eta keren', 'Entrez, la porte est ouverte', 'Karen : fermé. Keren : le contraire.'] ] },
 
   /* ---- 13. Les peuples et les lieux ---- */
-  { id: 'elfes', ch: 12, nom: 'Les elfes', image: 'le_divin',
+  { id: 'elfes', ch: 12, nom: 'Les elfes', image: 'les_lieux',
     regle: 'La fin -iil désigne un peuple entier : mer, l’elfe ; meriil, les elfes.', mots: [
     ['Meriil', 'Les elfes', 'Mer : l’elfe.'],
     ['Ayleidiil', 'Les Ayléides', 'Le sang de la maison Orynvael.'],
@@ -502,7 +502,7 @@ const LECONS = [
     ['Falmeriil', 'Les Falmers', 'Les elfes des neiges.'],
     ['Orsimeriils', 'Les Orques', 'Eux aussi sont des elfes. Il évite le sujet.'],
     ['Meriil agea, nedas admiar', 'Les elfes savent, les humains apprennent', 'Agea : savoir. Admiar : apprendre.'] ] },
-  { id: 'peuples', ch: 12, nom: 'Les autres peuples', image: 'mer_et_pierre',
+  { id: 'peuples', ch: 12, nom: 'Les autres peuples', image: 'les_lieux',
     regle: 'Nedas, l’humain, et mer, l’elfe, donnent nedmer, le Breton : un peu des deux.', mots: [
     ['Nedas', 'Les humains', 'Votre premier rang.'],
     ['Nedmeriil', 'Les Bretons', 'Moitié humains, moitié elfes.'],
@@ -512,7 +512,7 @@ const LECONS = [
     ['Ta’agriil', 'Les Khajiits', 'Ceux d’Elsweyr.'],
     ['Sax’heils', 'Les Argoniens', 'Ceux du Marais Noir.'],
     ['Ya eta nedmer', 'Je suis breton', 'Nedmeriil : les Bretons.'] ] },
-  { id: 'ville', ch: 12, nom: 'La ville', image: 'les_saluts',
+  { id: 'ville', ch: 12, nom: 'La ville', image: 'les_lieux',
     regle: 'Aunel, la maison, nomme bien des bâtiments : haust, le lit, donne haustaunel, l’auberge ; kar, fermer, donne karaunel, la prison.', mots: [
     ['Aunelil alata', 'La ville', 'Beaucoup de maisons, en grand.'],
     ['Aunelil tessar', 'Le village', 'La même chose, en petit.'],
@@ -522,7 +522,7 @@ const LECONS = [
     ['Alache turil', 'La tour', 'Une citadelle, en hauteur.'],
     ['Haustaunel eta ahiras', 'L’auberge est proche', 'Hiras : loin.'],
     ['Mahir eta estanasteril ?', 'Où est le marché ?', 'Mahir : où.'] ] },
-  { id: 'ruines', ch: 12, nom: 'Les lieux oubliés', image: 'le_savoir',
+  { id: 'ruines', ch: 12, nom: 'Les lieux oubliés', image: 'les_lieux',
     regle: '« Neia ves », personne, porte déjà la négation. Inutile d’ajouter « ne ».', mots: [
     ['Garlas', 'La ruine', 'Il en reste beaucoup des Ayléides.'],
     ['Moraunel', 'Le tombeau', 'La maison de la mort.'],
@@ -534,7 +534,7 @@ const LECONS = [
     ['Daenvoy, garlas eta abarhnar', 'Attention, la ruine est dangereuse', 'Barhn : sûr.'] ] },
 
   /* ---- 14. Les arts et le savoir ---- */
-  { id: 'ecrits', ch: 13, nom: 'Lire et écrire', image: 'le_savoir',
+  { id: 'ecrits', ch: 13, nom: 'Lire et écrire', image: 'les_arts',
     regle: 'Mappa, le parchemin, et -il, qui rassemble, donnent mappail, le livre. Mappail et aunel donnent la bibliothèque.', mots: [
     ['Tengwa', 'La lettre', 'Celle de l’alphabet.'],
     ['Talkin', 'Le mot', 'Un petit bout de langue.'],
@@ -544,7 +544,7 @@ const LECONS = [
     ['Mappailaunel', 'La bibliothèque', 'La maison des livres.'],
     ['Tengwaï', 'Écrire', 'Tengwa : la lettre.'],
     ['Ya tengwaï etaya esse', 'J’écris mon nom', 'Esse : le nom.'] ] },
-  { id: 'musique', ch: 13, nom: 'La musique et la danse', image: 'astres_et_lumiere',
+  { id: 'musique', ch: 13, nom: 'La musique et la danse', image: 'les_arts',
     regle: 'Tout part de lind, le chant : lindil, la musique ; lindin, la mélodie ; lindaï, chanter ; lindar, l’instrument.', mots: [
     ['Lind', 'Le chant', 'Lindaï : chanter.'],
     ['Lindin', 'La mélodie', 'Un petit chant.'],
@@ -554,7 +554,7 @@ const LECONS = [
     ['Lindtalaï', 'Danser', 'Marcher en chantant.'],
     ['Et lindin eta ilaina', 'Cette mélodie est belle', 'Ilaina : beau, belle.'],
     ['Lindaïvoy gwaith sae', 'Chantez avec nous', 'Gwaith : avec.'] ] },
-  { id: 'ecole', ch: 13, nom: 'L’école', image: 'le_savoir',
+  { id: 'ecole', ch: 13, nom: 'L’école', image: 'les_arts',
     regle: '« Unad », jamais, se passe de « ne » : etaya nathadar haelaï unad, mon maître ne rit jamais.', mots: [
     ['Nathad', 'Enseigner', 'Son fardeau.'],
     ['Nathadar', 'Le maître', 'Celui qui enseigne.'],
@@ -564,7 +564,7 @@ const LECONS = [
     ['Ageail', 'La science', 'Tous les savoirs réunis.'],
     ['Etaya nathadar haelaï unad', 'Mon maître ne rit jamais', 'Toute ressemblance est voulue.'],
     ['Ya agea tessa', 'Je sais peu de choses', 'Le début de la sagesse.'] ] },
-  { id: 'histoires', ch: 13, nom: 'Les histoires', image: 'le_divin',
+  { id: 'histoires', ch: 13, nom: 'Les histoires', image: 'les_arts',
     regle: 'Talka, la langue, raconte aussi : talkara, le récit ; talkarin, le conte ; ald, ancien, et talka donnent aldtalka, l’histoire.', mots: [
     ['Aldtalka', 'L’histoire', 'La parole ancienne.'],
     ['Talkara', 'Le récit', 'Talkaraï : raconter.'],
@@ -576,7 +576,7 @@ const LECONS = [
     ['Talkaraïvoy es talkarin', 'Racontez un conte', 'Talkarin : le conte.'] ] },
 
   /* ---- 15. La cour et la noblesse ---- */
-  { id: 'royaute', ch: 14, nom: 'La famille royale', image: 'le_divin',
+  { id: 'royaute', ch: 14, nom: 'La famille royale', image: 'la_cour',
     regle: 'Un -in rend petit, un -a rend féminin : arani, le roi ; aranin, le prince ; aranina, la princesse.', mots: [
     ['Arani', 'Le roi', 'Av Arani : face au roi, donc bonjour.'],
     ['Arana', 'La reine', 'Le roi, au féminin.'],
@@ -585,7 +585,7 @@ const LECONS = [
     ['Aranmir', 'La couronne', 'Le bijou du roi.'],
     ['Aranham', 'Le trône', 'La chaise du roi.'],
     ['Arani ofeyin pardaï aranham', 'Le roi s’assoit sur le trône', 'Ofeyin : s’asseoir. Pardaï : sur.'] ] },
-  { id: 'seigneurs', ch: 14, nom: 'Les seigneurs', image: 'les_saluts',
+  { id: 'seigneurs', ch: 14, nom: 'Les seigneurs', image: 'la_cour',
     regle: 'Ranim, régner, et -ar, celui qui fait, donnent ranimar, le seigneur. Salil, servir, donne salilar, le serviteur.', mots: [
     ['Ranimar', 'Le seigneur', 'Celui qui règne.'],
     ['Ranimara', 'La dame', 'Le seigneur, au féminin.'],
@@ -595,7 +595,7 @@ const LECONS = [
     ['Estanaldar', 'L’héritier', 'Celui à qui l’on transmet.'],
     ['Aranaunel', 'La cour', 'La maison du roi.'],
     ['Av Arani, ranimar', 'Bonjour, seigneur', 'Inclinez-vous en le disant.'] ] },
-  { id: 'royaume', ch: 14, nom: 'Le royaume', image: 'mer_et_pierre',
+  { id: 'royaume', ch: 14, nom: 'Le royaume', image: 'la_cour',
     regle: '« Gwaith », avec, a son contraire : « avo », sans. Le nom suit directement : avo naorena, sans justice.', mots: [
     ['Aranil', 'Le royaume', 'Tout ce qui est au roi.'],
     ['Imperia', 'L’empire', 'Celui de Cyrodiil, par exemple.'],
@@ -605,7 +605,7 @@ const LECONS = [
     ['Naorenil', 'La loi', 'Toute la justice, rassemblée.'],
     ['Avaryna', 'La rébellion', 'Le contraire de l’obéissance.'],
     ['Arani ranim avo naorena', 'Le roi règne sans justice', 'À ne pas dire devant lui. Avo : sans.'] ] },
-  { id: 'serments', ch: 14, nom: 'Les serments', image: 'les_saluts', mots: [
+  { id: 'serments', ch: 14, nom: 'Les serments', image: 'la_cour', mots: [
     ['Ornyma', 'Le serment', 'Ornym : jurer.'],
     ['Elenva', 'La fidélité', 'Ce que l’on doit à son seigneur.'],
     ['Lenvarina', 'La trahison', 'Elle se paie cher.'],
@@ -616,7 +616,7 @@ const LECONS = [
     ['Nastervoy etaya ornyma', 'Recevez mon serment', 'Naster : recevoir.'] ] },
 
   /* ---- 16. La guerre ---- */
-  { id: 'armes', ch: 15, nom: 'Les armes', image: 'les_biens',
+  { id: 'armes', ch: 15, nom: 'Les armes', image: 'la_guerre',
     regle: 'Lang, la lame, donne langaï, couper, et langar, tranchant. Un nom, un verbe, une qualité.', mots: [
     ['Megil', 'L’épée', 'Celle qui ne ment pas.'],
     ['Sigil', 'La dague', 'Courte et discrète.'],
@@ -626,7 +626,7 @@ const LECONS = [
     ['Pilin', 'La flèche', 'Elle vole sans ailes.'],
     ['Etaya megil eta langar', 'Mon épée est tranchante', 'Lang : la lame.'],
     ['Cantavoy etakae megil', 'Prenez votre épée', 'Cantavoy etakae coll : prenez votre manteau.'] ] },
-  { id: 'forge', ch: 15, nom: 'L’armure et la forge', image: 'les_biens',
+  { id: 'forge', ch: 15, nom: 'L’armure et la forge', image: 'la_guerre',
     regle: 'Rul, le corps, et egidia, le bouclier, donnent rulegidia, l’armure. Ang, le fer, et lorinen, fort, donnent anglorin, l’acier.', mots: [
     ['Egidia', 'Le bouclier', 'Il arrête les coups.'],
     ['Rulegidia', 'L’armure', 'Le bouclier du corps.'],
@@ -636,7 +636,7 @@ const LECONS = [
     ['Dam', 'Le marteau', 'Damar : le forgeron.'],
     ['Damnaur', 'La forge', 'Le marteau et le feu.'],
     ['Et egidia eta barrar', 'Ce bouclier est lourd', 'Barra : porter.'] ] },
-  { id: 'soldats', ch: 15, nom: 'Les soldats', image: 'mer_et_pierre',
+  { id: 'soldats', ch: 15, nom: 'Les soldats', image: 'la_guerre',
     regle: 'L’arme fait le soldat, avec -ar : peng, l’arc, donne pengar, l’archer ; calo, le cheval, donne calor, le cavalier.', mots: [
     ['Varynar', 'Le soldat', 'Celui qui obéit.'],
     ['Pellar', 'Le guerrier', 'Celui qui attaque.'],
@@ -646,7 +646,7 @@ const LECONS = [
     ['Thalanar', 'Le commandant', 'Celui que l’on écoute.'],
     ['Pellaril', 'L’armée', 'Tous les guerriers.'],
     ['Pellaril chim calana', 'L’armée part au matin', 'Sae chim calana : nous partons au matin.'] ] },
-  { id: 'bataille', ch: 15, nom: 'La bataille', image: 'mer_et_pierre',
+  { id: 'bataille', ch: 15, nom: 'La bataille', image: 'la_guerre',
     regle: 'Le A- du contraire, encore lui : tura, la victoire ; atura, la défaite. Torimari, les alliés ; atorimari, les ennemis.', mots: [
     ['Pellail', 'La guerre', 'Tous les combats réunis.'],
     ['Pella', 'Le combat', 'Pellar : le guerrier.'],
@@ -658,7 +658,7 @@ const LECONS = [
     ['Etasae atorimari ofeyn', 'Nos ennemis tombent', 'Torim : la confiance. Ofeyn : tomber.'] ] },
 
   /* ---- 17. La magie ---- */
-  { id: 'magie', ch: 16, nom: 'Les mots de la magie', image: 'astres_et_lumiere',
+  { id: 'magie', ch: 16, nom: 'Les mots de la magie', image: 'la_magie',
     regle: 'Tout vient d’angol, la magie : angolar, le mage ; angola, le sortilège ; angoltalka, l’incantation, la parole de magie.', mots: [
     ['Angol', 'La magie', 'Les siens la pratiquent depuis toujours.'],
     ['Angola', 'Le sortilège', 'La magie, une fois lancée.'],
@@ -668,7 +668,7 @@ const LECONS = [
     ['Mappail angol', 'Le grimoire', 'Le livre de magie.'],
     ['Sylv angol', 'Le bâton de mage', 'Le bois de magie.'],
     ['Ya agea et angola', 'Je connais ce sortilège', 'Agea : savoir, connaître.'] ] },
-  { id: 'ecoles', ch: 16, nom: 'Les écoles de magie', image: 'le_savoir',
+  { id: 'ecoles', ch: 16, nom: 'Les écoles de magie', image: 'la_magie',
     regle: 'Un mot devant angol nomme l’école : illidh, vivre, donne la guérison ; mor, la mort, donne la nécromancie.', mots: [
     ['Illidhangol', 'La guérison', 'Illidh : vivre.'],
     ['Garlasangol', 'La destruction', 'Garlas : la ruine.'],
@@ -676,8 +676,8 @@ const LECONS = [
     ['Cerithangol', 'L’altération', 'Cerith : faire.'],
     ['Daedrangol', 'La conjuration', 'Elle appelle les Daedra.'],
     ['Morangol', 'La nécromancie', 'Mor : la mort.'],
-    ['Etasae aunel ne melia morangol', 'Notre maison n’aime pas la nécromancie', 'Etasae : notre.'] ] },
-  { id: 'sorts', ch: 16, nom: 'Les sorts', image: 'astres_et_lumiere',
+    ['Etasae aunel mileas morangol', 'Notre maison déteste la nécromancie', 'Mileas : détester.'] ] },
+  { id: 'sorts', ch: 16, nom: 'Les sorts', image: 'la_magie',
     regle: 'Placé après un nom, angol veut dire magique : egidia angol, le bouclier magique.', mots: [
     ['Naur coron', 'La boule de feu', 'Naur : le feu.'],
     ['Raikon angol', 'L’éclair', 'Raikon : la foudre.'],
@@ -686,7 +686,7 @@ const LECONS = [
     ['Egidia angol', 'Le bouclier magique', 'Egidia : le bouclier.'],
     ['Corma angol', 'Le cercle magique', 'Corma : l’anneau.'],
     ['Angolar eln, daenvoy', 'Un mage arrive, prenez garde', 'Angolar : le mage. Daen : garder.'] ] },
-  { id: 'potions', ch: 16, nom: 'Potions et pierres', image: 'les_biens',
+  { id: 'potions', ch: 16, nom: 'Potions et pierres', image: 'la_magie',
     regle: 'Nen, l’eau, fait les potions : nen angol, la potion ; nen mor, le poison ; nen amor, l’antidote, l’eau contre la mort.', mots: [
     ['Nen angol', 'La potion', 'L’eau de magie.'],
     ['Nen mor', 'Le poison', 'L’eau de mort.'],
@@ -698,7 +698,7 @@ const LECONS = [
     ['Nenaïvoy et nen angol', 'Buvez cette potion', 'Nenaï : boire. Et : ce, cette.'] ] },
 
   /* ---- 18. Les dieux et l'héritage ---- */
-  { id: 'foi', ch: 17, nom: 'La foi', image: 'le_divin',
+  { id: 'foi', ch: 17, nom: 'La foi', image: 'l_heritage',
     regle: 'La fin -iel rend sacré : anda, la pierre, donne andiel, l’autel ; estan, donner, donne estaniel, le sacrifice.', mots: [
     ['Riel', 'Le dieu', 'Un seul. Ada : les dieux.'],
     ['Thaeth', 'La foi', 'Son contraire est le doute.'],
@@ -708,7 +708,7 @@ const LECONS = [
     ['Andiel', 'L’autel', 'La pierre sacrée.'],
     ['Sapiarch', 'Le prêtre', 'Il parle au nom des dieux.'],
     ['Auri-El daen sae', 'Auri-El nous protège', 'Daen : protéger.'] ] },
-  { id: 'audela', ch: 17, nom: 'Le destin et l’au-delà', image: 'astres_et_lumiere',
+  { id: 'audela', ch: 17, nom: 'Le destin et l’au-delà', image: 'l_heritage',
     regle: 'Un -a final fait souvent l’idée ou la chose : leys, le prophète, donne leysa, la prophétie ; nerevar, devoir, donne nerevara, le destin.', mots: [
     ['Nerevara', 'Le destin', 'Ce qui doit être.'],
     ['Leys', 'Le prophète', 'Il parle de ce qui vient.'],
@@ -718,7 +718,7 @@ const LECONS = [
     ['Aetherius', 'L’au-delà', 'Là où brillent les étoiles.'],
     ['Adan moraen', 'Le fantôme', 'Une âme de la nuit.'],
     ['Leys damaï veduia', 'Le prophète voit l’avenir', 'Vedui : après.'] ] },
-  { id: 'ancetres', ch: 17, nom: 'Les ancêtres', image: 'mer_et_pierre',
+  { id: 'ancetres', ch: 17, nom: 'Les ancêtres', image: 'l_heritage',
     regle: 'Athradan, avant, donne athradanar, celui d’avant : l’ancêtre. Au pluriel, athradanari.', mots: [
     ['Athradanar', 'L’ancêtre', 'Celui d’avant.'],
     ['Rulnenil', 'La lignée', 'Rulnen : le sang.'],
@@ -728,7 +728,7 @@ const LECONS = [
     ['Kimelna', 'Le retour', 'Kimeln : revenir.'],
     ['Etasae athradanari damaï sae', 'Nos ancêtres nous voient', 'Damaï : voir.'],
     ['Sae cantadmar', 'Nous nous souvenons', 'Cantadmar : se souvenir.'] ] },
-  { id: 'orynvael', ch: 17, nom: 'Le serment d’Orynvael', image: 'le_divin',
+  { id: 'orynvael', ch: 17, nom: 'Le serment d’Orynvael', image: 'l_heritage',
     regle: 'Il n’y a plus de règle à apprendre. Ces mots-là ne se disent qu’entre les murs de la maison.', mots: [
     ['Tham athradanari', 'La salle des ancêtres', 'Tham : la salle.'],
     ['Ornymegil', 'L’épée lige', 'L’épée du serment.'],
