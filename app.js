@@ -9,22 +9,24 @@ const SEUIL = 2 / 3; // part de bonnes réponses, au premier essai, pour réussi
 
 /* ---------- Progression ---------- */
 const CLE = 'talkatado-2'; // 2 : nouveau parcours en 24 leçons
-const vierge = () => ({ v: 1, lecons: {}, mots: {}, trad: null, clavier: null, muet: false, dates: {} });
+const vierge = () => ({ v: 1, lecons: {}, mots: {}, trad: null, clavier: null, muet: false, dates: {}, rang: 0 });
 let memoire = vierge();
-try { const lu = JSON.parse(localStorage.getItem(CLE)); if (lu && lu.v === 1 && lu.lecons && typeof lu.lecons === 'object') memoire = { ...memoire, ...lu }; for (const k of ['mots', 'dates']) if (!memoire[k] || typeof memoire[k] !== 'object') memoire[k] = {}; } catch (e) { /* stockage indisponible */ }
+try { const lu = JSON.parse(localStorage.getItem(CLE)); if (lu && lu.v === 1 && lu.lecons && typeof lu.lecons === 'object') memoire = { ...memoire, ...lu }; for (const k of ['mots', 'dates']) if (!memoire[k] || typeof memoire[k] !== 'object') memoire[k] = {};
+  // les premiers élèves gardent le rang obtenu quand le parcours comptait 24 leçons
+  if (lu && lu.v === 1 && lu.rang === undefined) memoire.rang = [1, 4, 8, 16, 24].filter((x) => Object.values(memoire.lecons).filter((y) => y.reussie).length >= x).length; } catch (e) { /* stockage indisponible */ }
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch (e) { /* on continue sans enregistrer */ } };
 const reussie = (l) => !!(memoire.lecons[l.id] && memoire.lecons[l.id].reussie);
 const nbReussies = () => LECONS.filter(reussie).length;
 const ouverte = (l) => { const i = LECONS.indexOf(l); return i === 0 || reussie(l) || reussie(LECONS[i - 1]); };
 const prochaine = () => LECONS.find((l) => !reussie(l));
 const rangDe = (n) => RANGS.reduce((r, x, i) => (n >= x.des ? i : r), 0);
-const rang = () => rangDe(nbReussies());
+const rang = () => Math.max(memoire.rang || 0, rangDe(nbReussies())); // un rang obtenu ne se perd pas
 const humeur = () => Math.floor(rang() / 2);
 // Traduction affichée d'office jusqu'au rang d'Élève, puis à la demande, sauf choix de l'élève
 const tradOuverte = () => (memoire.trad === null ? rang() < 2 : memoire.trad);
-// Réponses écrites : 0 jamais, puis de plus en plus. Dès le rang de Disciple, sauf choix de l'élève dans « Votre rang »
-const DISCIPLE = 3;
-const ecriture = () => (memoire.clavier === false ? 0 : Math.max(memoire.clavier ? 1 : 0, rang() - DISCIPLE + 1));
+// Réponses écrites : 0 jamais, puis de plus en plus. Dès le rang d'Élève, sauf choix de l'élève dans « Votre rang »
+const PLUME = 2;
+const ecriture = () => (memoire.clavier === false ? 0 : Math.max(memoire.clavier ? 1 : 0, rang() - PLUME + 1));
 const dis = (d) => { const r = RANGS[rang()]; return [d[0].replace('{elf}', r.elf.toLowerCase()).replace('{Elf}', r.elf), d[1].replace('{fr}', r.fr.toLowerCase()).replace('{Fr}', r.fr), d[2]].map((t) => t && t.replace('{nom}', nom)); };
 // Pioche : chaque réplique passe une fois avant qu'une autre revienne, et jamais deux fois de suite la même
 const sacs = new Map();
@@ -97,18 +99,22 @@ function accueil(cible) {
 
 /* ---------- Carte du ciel ---------- */
 let choisie = null;
+const CIEL = 24, NOMS_CIELS = [3, 4, 5]; // 24 étoiles par ciel ; le remplir donne le rang de ce numéro
+const cielDe = (l) => Math.floor(LECONS.indexOf(l) / CIEL);
 const point = (l) => { // une spirale : 3 leçons au centre, 8 sur l'anneau du milieu, 13 sur le dernier
-  const i = LECONS.indexOf(l), [r, k, n, d] = i < 3 ? [18, i, 3, -90] : i < 11 ? [30, i - 3, 8, -68] : [42, i - 11, 13, -76], a = (d + k * 360 / n) * Math.PI / 180;
+  const i = LECONS.indexOf(l) % CIEL, [r, k, n, d] = i < 3 ? [18, i, 3, -90] : i < 11 ? [30, i - 3, 8, -68] : [42, i - 11, 13, -76], a = (d + k * 360 / n) * Math.PI / 180;
   return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
 };
 function carte() {
-  const l = choisie || prochaine() || LECONS[0], ok = ouverte(l), k = nbReussies();
-  const chemin = LECONS.slice(0, Math.min(k + 1, LECONS.length)).map((x) => point(x).map((v) => v.toFixed(2)).join(',')).join(' ');
-  const non = ok ? null : dis(pioche('interdit')), pose = non ? non[2] : ['pose3_index', 'pose1_parle', 'pose1_sourcil', 'pose1_neutre', 'pose3_index', 'pose2_lit'][l.ch];
-  $('#app').innerHTML = `<div class="page">${entete()}<main class="ciel"><div class="cadre"><div class="astres"><img src="images/decors/carte_du_ciel.jpg" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="${chemin}"/></svg>
-    ${LECONS.map((x) => { const [a, b] = point(x), o = ouverte(x), f = reussie(x); return `<button type="button" class="astre${f ? ' fait' : o ? ' libre' : ' ferme'}${x.ch === l.ch ? ' ici' : ''}" data-id="${x.id}" aria-pressed="${x === l}" aria-label="${esc(x.nom)}, ${f ? 'réussie' : o ? 'à faire' : 'verrouillée'}" style="left:${a.toFixed(2)}%;top:${b.toFixed(2)}%">${objet(f ? 'etoile_pleine' : 'etoile_vide', 'etoile')}<span>${esc(x.nom)}</span></button>`; }).join('')}</div></div>
+  const l = choisie || prochaine() || LECONS[0], ok = ouverte(l), k = nbReussies(), c = cielDe(l), ici = LECONS.filter((x) => cielDe(x) === c);
+  const chemin = LECONS.slice(c * CIEL, Math.min(k + 1, (c + 1) * CIEL, LECONS.length)).map((x) => point(x).map((v) => v.toFixed(2)).join(',')).join(' ');
+  const non = ok ? null : dis(pioche('interdit')), pose = non ? non[2] : ['pose3_index', 'pose1_parle', 'pose1_sourcil', 'pose1_neutre', 'pose3_index', 'pose2_lit'][l.ch % 6];
+  $('#app').innerHTML = `<div class="page">${entete()}<main class="ciel"><nav class="onglets ciels" aria-label="Les ciels">${NOMS_CIELS.slice(0, Math.ceil(LECONS.length / CIEL)).map((x, i) => { const t = LECONS.filter((y) => cielDe(y) === i); return `<button type="button" data-ciel="${i}" aria-pressed="${i === c}">Ciel du ${RANGS[x].fr} <small>${t.filter(reussie).length} sur ${t.length}</small></button>`; }).join('')}</nav><div class="cadre"><div class="astres"><img src="images/decors/carte_du_ciel.jpg" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="${chemin}"/></svg>
+    ${ici.map((x) => { const [a, b] = point(x), o = ouverte(x), f = reussie(x); return `<button type="button" class="astre${f ? ' fait' : o ? ' libre' : ' ferme'}${x.ch === l.ch ? ' ici' : ''}" data-id="${x.id}" aria-pressed="${x === l}" aria-label="${esc(x.nom)}, ${f ? 'réussie' : o ? 'à faire' : 'verrouillée'}" style="left:${a.toFixed(2)}%;top:${b.toFixed(2)}%">${objet(f ? 'etoile_pleine' : 'etoile_vide', 'etoile')}<span>${esc(x.nom)}</span></button>`; }).join('')}</div></div>
     <section class="fiche" aria-live="polite"><div class="portrait"><img class="mur" src="images/decors/salle_de_cours.jpg" alt=""><img class="buste" src="${image(pose)}" alt="Emero"></div>
     <div class="boite"><p class="nom">Emero</p><p class="chapitre">Chapitre ${l.ch + 1}, ${esc(CHAPITRES[l.ch].nom)}</p><h1>${esc(l.nom)}</h1>${ok ? `<dl>${l.mots.map((m) => `<div><dt lang="x-ayleidoon">${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl><a class="bouton" href="#/lecon/${l.id}">${reussie(l) ? 'Refaire la leçon' : 'Commencer la leçon'}</a>` : `<p class="elf" lang="x-ayleidoon">${esc(non[0])}</p><p class="fr">${esc(non[1])}</p><p class="raison">${esc(verrou(l))}.</p>`}</div></section></main></div>`;
+  document.querySelectorAll('[data-ciel]').forEach((b) => b.addEventListener('click', () => { const t = LECONS.filter((x) => cielDe(x) === +b.dataset.ciel); choisie = t.find((x) => !reussie(x)) || t[0]; carte(); $(`[data-ciel="${b.dataset.ciel}"]`).focus({ preventScroll: true }); }));
+  const nav = $('.ciels'), actif = $('[aria-pressed=true]', nav); nav.scrollLeft = actif.offsetLeft - nav.offsetLeft - 20;
   const z = $('.cadre'); z.scrollLeft = z.scrollWidth * point(l)[0] / 100 - z.clientWidth / 2;
   document.querySelectorAll('.astre').forEach((b) => b.addEventListener('click', () => { const x = $('.cadre').scrollLeft; choisie = LECONS.find((y) => y.id === b.dataset.id); carte(); $('.cadre').scrollLeft = x; $(`[data-id="${choisie.id}"]`).focus({ preventScroll: true }); }));
 }
@@ -117,12 +123,12 @@ function carte() {
 function pageRang() {
   const n = nbReussies(), r = rang(), s = RANGS[r + 1], mots = appris();
   $('#app').innerHTML = `<div class="page">${entete()}<main class="large rang"><div class="visage"><img src="${image(RANGS[r].pose)}" alt="Emero"></div><div class="echelle"><p>Pour Emero, vous êtes</p><h1><span lang="x-ayleidoon">${RANGS[r].elf}</span> ${RANGS[r].fr}</h1><p class="avis">${esc(RANGS[r].avis)}</p>
-    <p>${n} ${n > 1 ? 'leçons réussies' : 'leçon réussie'} sur ${LECONS.length}. ${s ? `Encore ${s.des - n} ${s.des - n > 1 ? 'leçons' : 'leçon'} avant « ${s.fr} ».` : 'Il n’y a rien au-dessus. À part lui.'}</p>${r ? '<p class="vers-diplome"><a class="or" href="#/diplome">Votre diplôme</a></p>' : ''}
-    <ol>${RANGS.map((x, i) => `<li class="${i < r ? 'passe' : i === r ? 'ici' : ''}"${i === r ? ' aria-current="step"' : ''}>${objet('rang_' + i, 'insigne')}<b lang="x-ayleidoon">${x.elf}</b><span>${x.fr}</span><small>${x.des === 0 ? 'Au départ' : x.des + (x.des > 1 ? ' leçons' : ' leçon')}</small></li>`).join('')}</ol></div>
+    <p>${n} ${n > 1 ? 'leçons réussies' : 'leçon réussie'} sur ${LECONS.length}. ${s ? `Encore ${s.des - n} ${s.des - n > 1 ? 'leçons' : 'leçon'} avant « ${s.fr} ».${s.des > LECONS.length ? ' La suite de son enseignement arrive bientôt.' : ''}` : 'Il n’y a rien au-dessus. À part lui.'}</p>${r ? '<p class="vers-diplome"><a class="or" href="#/diplome">Votre diplôme</a></p>' : ''}
+    <ol>${RANGS.map((x, i) => `<li class="${i < r ? 'passe' : i === r ? 'ici' : ''}"${i === r ? ' aria-current="step"' : ''}>${objet('rang_' + i, 'insigne')}<b lang="x-ayleidoon">${x.elf}</b><span>${x.fr}</span><small>${x.des === 0 ? 'Au départ' : i <= r && n < x.des ? 'Obtenu' : x.des + (x.des > 1 ? ' leçons' : ' leçon')}</small></li>`).join('')}</ol></div>
     <section class="reglages"><div class="oubli"><p>${mots.length ? `Votre lexique : <b>${pluriel(mots.length, 'mot ou phrase', 'mots et phrases')}</b>` : 'Votre lexique est vide pour l’instant.'}</p><a class="simple" href="#/lexique">Ouvrir le lexique</a></div>
     <div class="oubli" id="identite">${memoire.nom ? `<p>Votre nom dans les leçons : <b>${esc(nom())}</b></p><button type="button" class="simple" id="renommer">Changer de nom</button>` : '<p>Emero vous demandera votre nom à la première leçon.</p>'}</div>
     <div class="oubli" id="sons"><p>Sons et musique : <b>${memoire.muet ? 'non' : 'oui'}</b></p><button type="button" class="simple" id="sonner">${memoire.muet ? 'Activer les sons' : 'Couper les sons'}</button></div>
-    <div class="oubli" id="plumes"><p>Réponses à écrire au clavier : <b>${memoire.clavier === false ? 'jamais' : ecriture() ? 'oui' : 'à partir du rang de Disciple'}</b></p><button type="button" class="simple" id="clavier">${ecriture() ? 'Ne plus écrire' : memoire.clavier === false ? 'Écrire à nouveau' : 'Commencer dès maintenant'}</button></div>
+    <div class="oubli" id="plumes"><p>Réponses à écrire au clavier : <b>${memoire.clavier === false ? 'jamais' : ecriture() ? 'oui' : 'à partir du rang d’Élève'}</b></p><button type="button" class="simple" id="clavier">${ecriture() ? 'Ne plus écrire' : memoire.clavier === false ? 'Écrire à nouveau' : 'Commencer dès maintenant'}</button></div>
     <div class="oubli" id="oubli"><p>Votre progression est gardée dans ce navigateur, sur cet appareil.</p><button type="button" class="simple" id="effacer">Tout recommencer</button></div></section></main></div>${pied()}`;
   if (memoire.nom) $('#renommer').addEventListener('click', () => {
     $('#identite').innerHTML = champNom('Enregistrer'); $('#nom').focus();
@@ -204,11 +210,21 @@ const FAMILLES = [
   ['maar', 'maves', 'mahir', 'macerith', 'manahan', 'madagal'],
   ['etaya', 'etavas', 'etaves', 'etasae', 'etakae'],
   ['vas', 'kae', 'sae', 'ves', 'sota'],
-  ['eta', 'cantar', 'melia', 'mileas', 'yavel', 'nyavel', 'nerevar', 'cerith', 'agea', 'admia', 'chim', 'eln', 'illidh', 'damaï', 'aunelaï', 'kimeln', 'naster', 'maillarcanta', 'acantagear', 'ranis', 'thetnar', 'daen'],
-  ['lindaï', 'radchim', 'tengwadamaï', 'admiar', 'damcerith', 'talka'],
+  ['eta', 'cantar', 'melia', 'mileas', 'yavel', 'nyavel', 'nerevar', 'cerith', 'agea', 'admia', 'chim', 'eln', 'illidh', 'damaï', 'aunelaï', 'kimeln', 'naster', 'maillarcanta', 'acantagear', 'ranis', 'thetnar', 'daen', 'alatagea', 'rafnaï', 'abagal', 'naegaï', 'chimhelosis', 'ofeyn', 'adma', 'cala', 'admaï', 'maadmaï', 'kimadmaï', 'pantaï', 'cantadmar', 'estan', 'soten', 'tengwaï', 'ranim', 'ornym', 'ofeyin'],
+  ['lindaï', 'radchim', 'tengwadamaï', 'admiar', 'damcerith', 'talka', 'talaï', 'helosaï', 'moraenaï', 'haelaï', 'lyraï', 'tosaï', 'betalatagea'],
   ['es', 'tad', 'neled', 'pae', 'tadpae'],
-  ['athrad', 'gwaith', 'gwaitha', 'av'],
-  ['alata', 'tessar', 'ilaina', 'lorinen', 'ahelosis', 'celwenen', 'caran', 'luin', 'goria', 'agoria', 'wennaya', 'maillaren', 'hirasar', 'falar', 'barhn'],
+  ['athrad', 'gwaith', 'gwaitha', 'av', 'pardaï', 'ladsaï', 'athradui'],
+  ['alata', 'tessar', 'ilaina', 'lorinen', 'ahelosis', 'celwenen', 'caran', 'luin', 'goria', 'agoria', 'wennaya', 'maillaren', 'hirasar', 'falar', 'barhn', 'karen', 'nenar', 'naurar', 'helosis', 'chullemelien', 'calen', 'tosa', 'harwar', 'keren', 'lenvar', 'altorar', 'ahiras', 'abarhnar', 'sariel', 'langar', 'barrar', 'laenaren'],
+  ['torim', 'laenar', 'trem-el', 'auri-vél', 'lenva', 'vaela'],
+  ['garlas', 'haustaunel', 'karaunel', 'estanasteril', 'moraunel', 'orodaunel', 'turil', 'aranaunel', 'rielaunel'],
+  ['mir', 'corma', 'mappail', 'talkin', 'lindin', 'talkarin', 'esse'],
+  ['nathadar', 'eyavar', 'nedas', 'meriil', 'nedmer', 'arani', 'ranimar', 'angolar', 'leys', 'pellaril', 'athradanari', 'atorimari'],
+  ['egidia', 'aranham', 'ornyma', 'angola', 'naorena', 'morangol', 'daeisa', 'veduia', 'altaril'],
+  ['calo', 'hu', 'miue', 'rafnbet', 'ilinbet', 'raeth', 'thaaseth', 'brog', 'rusco', 'akun', 'axis', 'lhug', 'glorfin'],
+  ['sarno', 'ham', 'haust', 'kerar', 'calaunel', 'coll', 'pyar', 'megil', 'aunelin', 'var-fen'],
+  ['dol', 'thir', 'hen', 'heni', 'law', 'anto', 'finn', 'cam', 'ranc', 'tal', 'telch', 'hun'],
+  ['echuil', 'ethuil', 'iavas', 'fal'],
+  ['menel', 'magnus', 'massa', 'nenriel', 'raikon', 'raikonen', 'feithan', 'aethel', 'sylva', 'orod', 'aorod', 'sylvi'],
   ['admiarar', 'mer', 'ahirar', 'damar', 'velar', 'hanar', 'hanara', 'maranin']
 ];
 const lieux = LIEUX.map((x) => x[0]);
@@ -236,7 +252,7 @@ function questionsDe(l) {
     return { type: 'trou', m, consigne: 'Complétez', mot: t.map((x, k) => (k === i ? '…' + x.slice(net(x).length) : x)).join(' '), aide: m[1], bon, choix: melange([bon, ...vocab]) };
   };
   const ordre = (m) => {
-    const j = jetons(m[0]).map((x, k) => (k ? x : x.toLowerCase())), la = j.map((x) => x.toLowerCase()), intrus = l.ch < 2 ? [] : melange(vus.flatMap((x) => jetons(x[0])).filter((x) => x !== nom() && !la.includes(x.toLowerCase()))).slice(0, 1).map((x) => (/^(Emero|Ada|Varlais)$/.test(x) || LIEUX.some((y) => y[0] === x) ? x : x.toLowerCase()));
+    const j = jetons(m[0]).map((x, k) => (k || /^(Auri-El|Varlais)$/.test(x) ? x : x.toLowerCase())), la = j.map((x) => x.toLowerCase()), intrus = l.ch < 2 ? [] : melange(vus.flatMap((x) => jetons(x[0])).filter((x) => x !== nom() && !la.includes(x.toLowerCase()))).slice(0, 1).map((x) => (/^(Emero|Ada|Varlais|Orynvael|Auri-El|Cyrod)$/.test(x) || LIEUX.some((y) => y[0] === x) ? x : x.toLowerCase()));
     let p = melange([...j, ...intrus]); if (p.slice(0, j.length).join() === j.join()) p.reverse();
     return { type: 'ordre', m, consigne: 'Traduisez', mot: '« ' + m[1] + ' »', bon: j.join(' '), pieces: p };
   };
@@ -397,7 +413,7 @@ function lecon(l) {
     memoire.lecons[l.id] = { reussie: !!vieux.reussie || ok, meilleur: Math.max(vieux.meilleur || 0, e.bons), sur: total, essais: (vieux.essais || 0) + 1 };
     if (reussie(l)) l.mots.forEach((m) => { if (e.rates.has(m)) ranger(m, 0); else if (!memoire.mots[cles.get(m)]) ranger(m, 1); });
     garder();
-    const promu = rang() > avant; if (promu) { dater(rang()); garder(); }
+    const promu = rang() > avant; if (promu) { memoire.rang = rang(); dater(rang()); garder(); }
     const s = LECONS[LECONS.indexOf(l) + 1];
     if (ok) jouer('reussi');
     parler(pioche(!ok ? 'echec' : plein ? 'parfait' : 'reussi'));
@@ -407,7 +423,7 @@ function lecon(l) {
   }
   function promotion() {
     jouer('rang'); const r = RANGS[rang()]; visible = true; traduire(); parler([r.dit[0], r.dit[1], 'pose6_applaudit']); const b = $('.panneau .boutons').outerHTML;
-    $('#jeu').innerHTML = `<section class="panneau promu" aria-label="Nouveau rang">${objet('rang_' + rang(), 'medaille')}<p>Votre nouveau rang</p><h2><span lang="x-ayleidoon">${r.elf}</span> ${r.fr}</h2><p>${esc(r.avis)}</p>${rang() === DISCIPLE && memoire.clavier === null ? '<p>Désormais, il vous demandera aussi d’écrire vos réponses.</p>' : ''}<a class="vide remis" href="#/diplome">Voir votre diplôme</a>${b}</section>`; suite('');
+    $('#jeu').innerHTML = `<section class="panneau promu" aria-label="Nouveau rang">${objet('rang_' + rang(), 'medaille')}<p>Votre nouveau rang</p><h2><span lang="x-ayleidoon">${r.elf}</span> ${r.fr}</h2><p>${esc(r.avis)}</p>${rang() === PLUME && memoire.clavier === null ? '<p>Désormais, il vous demandera aussi d’écrire vos réponses.</p>' : ''}<a class="vide remis" href="#/diplome">Voir votre diplôme</a>${b}</section>`; suite('');
     $('#refaire').addEventListener('click', () => { arret(); lecon(l); }); const x = $('.panneau a, .panneau button'); if (x) x.focus({ preventScroll: true });
   }
   brancherSon(); preparerSons();

@@ -185,3 +185,4 @@ dl>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 @media(max-width:760px){#son{width:44px;height:44px}}
 #flottant{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20}.pied .credit{flex-basis:100%;font-size:15px;line-height:1.45;color:#b9aec7;max-width:none}
 .pied .credit{padding-right:64px}
+.ciels{flex:1 0 100%;margin:18px 0 -14px}.ciels small{font-size:16px;font-weight:500;margin-left:6px}
