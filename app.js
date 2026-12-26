@@ -86,7 +86,7 @@ function accueil(cible) {
   const d = n === 0 ? ['Auran, nedas. Admiarvoy etasae talka.', 'Bienvenue, humain. Apprenez notre langue.'] : p ? dis(pioche('accueil')) : RANGS[5].dit;
   const bouton = p ? `<a class="bouton" href="#/lecon/${p.id}">${n === 0 ? 'Commencer la première leçon' : 'Continuer : ' + esc(p.nom)}</a>` : '<a class="bouton" href="#/carte">Revoir une leçon</a>';
   $('#app').innerHTML = `<header class="hero"><img class="fond" src="images/decors/balfiera_nuit.jpg" alt=""><div class="ombre"></div>
-    <img class="emero" src="${image(d[2] || 'pose1_neutre')}" alt="Emero, professeur elfe aux cheveux blancs, le visage peint de violet">${entete()}
+    ${corps(d[2] || 'pose1_neutre').replace('aria-hidden="true"', 'role="img" aria-label="Emero, professeur elfe aux cheveux blancs, le visage peint de violet"')}${entete()}
     <div class="accroche"><h1>Apprenez l’elfique de Balfiera</h1><p>Emero, professeur de la Maison Orynvael, corrigera chacune de vos erreurs, avec l’humeur qui lui est propre.</p></div>${boite(d, `<div class="choisir">${boutonReviser('contour')}${bouton}</div>`)}</header>
   <main><section id="lecons" class="bloc"><div class="large"><h2 tabindex="-1">Que voulez-vous apprendre ?</h2><div class="onglets">${CHAPITRES.map((c, k) => `<button type="button" data-onglet="${k}" aria-pressed="${k === onglet}">${esc(c.nom)}</button>`).join('')}</div><div id="ruche">${alveoles()}</div></div></section>
   <section class="anciens"><div class="large"><div class="lecteur"><img src="${image('pose2_lit')}" alt="Emero lit sans lever les yeux"></div><div class="dits"><h2>Ce que disent les anciens</h2>${PROVERBES.map(([e, f]) => `<div><p class="elf" lang="x-ayleidoon">${esc(e)}</p><p>${esc(f)}</p></div>`).join('')}</div></div></section></main>${pied()}`;
@@ -451,6 +451,7 @@ function aller() {
   if (page !== 'lecons') scrollTo(0, 0);
   if (page === 'carte') carte(); else if (page === 'rang') pageRang(); else if (page === 'lexique') pageLexique(); else if (page === 'diplome') pageDiplome(+id || rang()); else accueil(page === 'lecons');
   if (ambiance) { document.body.insertAdjacentHTML('beforeend', `<div id="flottant">${boutonSon()}</div>`); brancherSon(); } // la musique continue : on doit pouvoir la couper d'ici
+  vivre();
 }
 addEventListener('hashchange', aller);
 aller();
